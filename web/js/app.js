@@ -7,6 +7,7 @@ import { initLiterature, updateLiteratureLang } from "./literature.js";
 import { initCalc } from "./calc.js";
 import { initFeeCalc } from "./feecalc.js";
 import { initUnitConv } from "./unitconv.js";
+import { initTimeZone } from "./timezone.js";
 import { tipForJdn } from "./tips.js";
 import { initGames } from "./games/index.js";
 import { initWeather } from "./weather.js";
@@ -165,6 +166,7 @@ async function boot() {
   initCalc();
   initFeeCalc();
   initUnitConv();
+  initTimeZone();
   initGames();
   // آب‌و‌هوا، یادداشت‌ها و شخصی‌سازی (v0.7)
   initWeather({ cities: state.cities, api });
@@ -218,7 +220,7 @@ function applyLang() {
   // عنوان صفحه
   document.title = state.lang === "fa" ? "کلندی | تقویم فارسی" : "Calendi | Persian Calendar";
   // زبانه‌ها و متن‌های ثابت
-  const tabs = { calendar: "tabCalendar", convert: "tabConvert", calc: "tabCalc", fee: "tabFee", unit: "tabUnit", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes", personal: "tabPersonal" };
+  const tabs = { calendar: "tabCalendar", convert: "tabConvert", timezone: "tabTimezone", calc: "tabCalc", fee: "tabFee", unit: "tabUnit", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes" };
   // زیرتب‌های اوقات شرعی (اوقات / قبله)
   $("qiblaTitle").textContent = L("qiblaTitle");
   document.querySelectorAll("#prayerSubtabs .prayer-subtab").forEach((b) => {
@@ -270,7 +272,7 @@ function applyLang() {
     b.textContent = L(b.dataset.f === "all" ? "feeSvcAll" : b.dataset.f === "fixed" ? "feeSvcFixed" : "feeSvcDep");
   });
   const fv = document.getElementById("footerVersion");
-  if (fv) fv.textContent = "v0.7.5";
+  if (fv) fv.textContent = "v0.8.0";
   updateLiteratureLang(state.lang, D);
   // تنظیمات
   const dlg = $("settingsDlg");

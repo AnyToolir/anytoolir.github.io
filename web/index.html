@@ -116,6 +116,7 @@
     <nav class="tabs" id="tabs">
       <button data-tab="calendar" class="tab active">تقویم</button>
       <button data-tab="convert" class="tab">تبدیل تاریخ</button>
+      <button data-tab="timezone" class="tab">تبدیل ساعت</button>
       <button data-tab="calc" class="tab">ماشین حساب</button>
       <button data-tab="fee" class="tab">کارت به کارت</button>
       <button data-tab="unit" class="tab">تبدیل واحد</button>
@@ -124,7 +125,6 @@
       <button data-tab="games" class="tab">بازی‌ها</button>
       <button data-tab="weather" class="tab">آب‌و‌هوا</button>
       <button data-tab="notes" class="tab">یادداشت</button>
-      <button data-tab="personal" class="tab">شخصی‌سازی</button>
     </nav>
 
     <main class="main">
@@ -221,6 +221,56 @@
             <button id="btnDiff" class="primary-btn">محاسبه</button>
           </div>
           <div id="diffResult" class="conv-result"></div>
+        </div>
+      </section>
+
+      <!-- ─── تبدیل ساعت ─── -->
+      <section id="tab-timezone" class="panel">
+        <div class="card tz-card">
+          <h2 id="tzTitle">🕰️ تبدیل ساعت — منطقهٔ زمانی</h2>
+          <p class="fee-sub" id="tzSub">یکی گفته «ساعت ۱۰:۰۰ به وقتِ PST»؟ منطقهٔ زمانی و ساعتش را بزنید، ببینید یعنی کِی؛ ساعتِ تابستانی هم خودش حساب می‌شود.</p>
+
+          <div class="tz-grid">
+            <div class="tz-side">
+              <label id="tzFromLbl" class="tz-lbl">اگر گفتند به وقتِ</label>
+              <select id="tzFromSel" class="tz-sel"></select>
+              <div class="tz-time-row">
+                <button id="tzMinus30" class="tz-chip" title="۳۰ دقیقه زودتر">−۳۰</button>
+                <div class="tz-clock">
+                  <label for="tzHour" id="tzTimeLabel">ساعت</label>
+                  <div class="tz-digits">
+                    <input id="tzHour" class="tz-num" inputmode="numeric" maxlength="2" value="۲۲" />
+                    <span class="tz-colon">:</span>
+                    <input id="tzMinute" class="tz-num" inputmode="numeric" maxlength="2" value="۰۰" />
+                  </div>
+                </div>
+                <button id="tzPlus30" class="tz-chip" title="۳۰ دقیقه دیرتر">+۳۰</button>
+              </div>
+              <button id="tzDateBtn" class="tz-date-btn">امروز</button>
+              <p id="tzInDate" class="tz-date-note"></p>
+            </div>
+
+            <button id="tzSwap" class="tz-swap" title="جابه‌جاییِ دو منطقه" aria-label="جابه‌جایی">⇄</button>
+
+            <div class="tz-side tz-target">
+              <label id="tzToLbl" class="tz-lbl">یعنی به وقتِ</label>
+              <select id="tzToSel" class="tz-sel"></select>
+              <div class="tz-result-wrap">
+                <div id="tzResultTime" class="tz-result">—</div>
+              </div>
+              <p id="tzOutDate" class="tz-date-note"></p>
+            </div>
+          </div>
+
+          <p id="tzDiffNote" class="tz-diff-note"></p>
+          <div class="tz-actions">
+            <button id="tzCopy" class="ghost-btn">کپی لینک</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="tzFaqTitle" class="tz-faq-title">سوال‌های رایج</h3>
+          <div id="tzFaq" class="tz-faq"></div>
         </div>
       </section>
 
@@ -496,13 +546,6 @@
       </section>
 
       <!-- ─── شخصی‌سازی ─── -->
-      <section id="tab-personal" class="panel">
-        <section id="personalSection" class="personal-section card-panel" aria-labelledby="prTitle">
-          <h2 id="prTitle" class="lit-title">🎨 شخصی‌سازیِ کلندی</h2>
-          <p class="pr-sub" id="prSub">پلتفرم را برای خودتان تنظیم کنید — همهٔ تنظیم‌ها در همین دستگاه ذخیره می‌شوند.</p>
-          <div id="prPanel"></div>
-        </section>
-      </section>
     </main>
 
     <footer class="footer">
@@ -522,7 +565,7 @@
   <!-- ─── تنظیمات ─── -->
   <dialog id="settingsDlg" class="settings">
     <form method="dialog">
-      <h2>تنظیمات</h2>
+      <h2>⚙️ تنظیمات</h2>
       <div class="setting-row">
         <label for="setLang">زبان</label>
         <select id="setLang"><option value="fa">فارسی</option><option value="en">English</option></select>
@@ -553,6 +596,9 @@
           <option value="egypt">مصر</option>
           <option value="makkah">ام‌القرا</option>
         </select>
+      </div>
+      <div id="settingsPersonal" class="settings-personal">
+        <!-- v0.8: همهٔ امکاناتِ شخصی‌سازی — رنگ، فونت، گردی، پس‌زمینه، ارقام، شهر -->
       </div>
       <div class="setting-actions">
         <button value="cancel" class="ghost-btn">بستن</button>

@@ -74,9 +74,9 @@ function render() {
   const lang = getLang();
   const p = prefs;
   const cities = hooks.cities || [];
-  document.getElementById("prTitle").textContent = L("prTitle");
-  document.getElementById("prSub").textContent = L("prSub");
-  document.getElementById("prPanel").innerHTML = `
+  const host = document.getElementById("settingsPersonal");
+  if (!host) return;   // v0.8: رندر فقط داخلِ دیالوگِ تنظیمات
+  host.innerHTML = `
     <div class="pr-card">
       <h3>🌐 ${L("prLang")}</h3>
       <div class="pr-row"><label>${L("prLangLang")}</label>
@@ -142,7 +142,7 @@ function render() {
 }
 
 function bindPanel() {
-  const panel = document.getElementById("prPanel");
+  const panel = document.getElementById("settingsPersonal");
 
   // زبان
   panel.querySelectorAll('[data-seg="lang"] .pr-seg-btn').forEach((b) => {
