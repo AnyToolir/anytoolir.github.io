@@ -120,6 +120,14 @@ async function boot() {
     return;
   }
 
+  // v0.9: تقویمِ پیش‌فرضِ زبان — بوت: بدونِ قفلِ دستی، دنبالِ زبان
+  {
+    const want = state.lang === "en" ? "greg" : "jalali";
+    if (state.cal !== want && !localStorage.getItem("calendi.calLock")) {
+      state.cal = want;
+      save("cal", want);
+    }
+  }
   applyTheme();
   applyLang();
 
@@ -179,7 +187,7 @@ async function boot() {
     getOffset: () => state.hijriOffset,
     getConvention: () => state.convention,
     getCity: () => state.cityId,
-    setLanguage: (v) => { state.lang = v; save("lang", v); applyLang(); fillCitySelect(); renderAll(); },
+    setLanguage: (v) => { state.lang = v; save("lang", v); syncCalWithLang(); applyLang(); fillCitySelect(); renderAll(); },
     setTheme: (v) => { state.theme = v; save("theme", v); applyTheme(); },
     setCal: (v) => { state.cal = v; save("cal", v); const key = v === "greg" ? "greg" : v === "hijri" ? "hijri" : "jalali"; const cell = state.dayCell || state.today; state.y = cell[key].y; state.m = cell[key].m; document.querySelectorAll(".cal-chip").forEach((c) => c.classList.toggle("active", c.dataset.cal === v)); renderMonth(); renderDayPanel(); },
     setOffset: (v) => { state.hijriOffset = v; save("hijriOffset", v); renderAll(); },
@@ -272,7 +280,7 @@ function applyLang() {
     b.textContent = L(b.dataset.f === "all" ? "feeSvcAll" : b.dataset.f === "fixed" ? "feeSvcFixed" : "feeSvcDep");
   });
   const fv = document.getElementById("footerVersion");
-  if (fv) fv.textContent = "v0.8.0";
+  if (fv) fv.textContent = "v0.9.0";
   updateLiteratureLang(state.lang, D);
   // تنظیمات
   const dlg = $("settingsDlg");
@@ -345,6 +353,23 @@ function jumpTo(y, m) {
   renderMonth();
   const res = api({ t: "convert", cal: state.cal, y, m, d: 1, hijri_offset: state.hijriOffset, today_jdn: state.todayJdn });
   if (!res.error && res.jdn) selectJdn(res.jdn, { navigate: false });
+}
+
+
+/* ─── همگام‌سازیِ تقویمِ اصلی با زبان (v0.9) ───
+   زبانِ فارسی ← تقویمِ شمسی؛ انگلیسی ← میلادی.
+   اگر کاربر در همین نشست تقویم را دستی عوض کرده باشد (state.calLock)
+   انتخابِ خودش محفوظ می‌ماند. */
+function syncCalWithLang() {
+  const want = state.lang === "en" ? "greg" : "jalali";
+  if (state.calLock || state.cal === want) return;
+  state.cal = want;
+  save("cal", want);
+  const key = want === "greg" ? "greg" : "jalali";
+  const cell = state.dayCell || state.today;
+  state.y = cell[key].y;
+  state.m = cell[key].m;
+  document.querySelectorAll(".cal-chip").forEach((c) => c.classList.toggle("active", c.dataset.cal === want));
 }
 
 function renderMonth() {
@@ -807,6 +832,8 @@ function bindEvents() {
   $("calSwitch").addEventListener("click", (e) => {
     const chip = e.target.closest(".cal-chip");
     if (!chip) return;
+    state.calLock = true;   // v0.9: انتخابِ دستی — دیگر دنبالِ زبان نرو
+    try { localStorage.setItem("calendi.calLock", "1"); } catch {}
     state.cal = chip.dataset.cal;
     save("cal", state.cal);
     document.querySelectorAll(".cal-chip").forEach((c) => c.classList.toggle("active", c === chip));
@@ -877,6 +904,7 @@ function bindEvents() {
   $("btnLang").addEventListener("click", () => {
     state.lang = state.lang === "fa" ? "en" : "fa";
     save("lang", state.lang);
+    syncCalWithLang();
     applyLang();
     fillCitySelect();
     renderAll();
@@ -900,10 +928,15 @@ function bindEvents() {
   $("settingsDlg").addEventListener("close", () => {
     const lang = $("setLang").value;
     const theme = $("setTheme").value;
-    const cal = $("setCal").value;
+    let cal = $("setCal").value;
     const offset = parseInt($("setOffset").value, 10);
     const conv = $("setConvention").value;
+    const prevLang = state.lang;
     const changed = lang !== state.lang || cal !== state.cal || offset !== state.hijriOffset;
+    // v0.9: اگر فقط زبان عوض شد و کاربر تقویم را دستی قفل نکرده، تقویم دنبالِ زبان برود
+    if (lang !== prevLang && !state.calLock && $("setCal").value === (prevLang === "en" ? "greg" : "jalali")) {
+      cal = lang === "en" ? "greg" : "jalali";
+    }
     state.lang = lang; state.theme = theme; state.cal = cal; state.hijriOffset = offset; state.convention = conv;
     save("lang", lang); save("theme", theme); save("cal", cal);
     save("hijriOffset", offset); save("convention", conv);

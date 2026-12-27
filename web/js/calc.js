@@ -22,9 +22,21 @@ const FUNCS = {
   sin: Math.sin, cos: Math.cos, tan: Math.tan,
   asin: Math.asin, acos: Math.acos, atan: Math.atan,
   sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+  asinh: Math.asinh, acosh: Math.acosh, atanh: Math.atanh,
   ln: Math.log, log: Math.log10, sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp,
+  // v0.9: مهندسیِ کامل
+  cbrt: Math.cbrt, sign: Math.sign, floor: Math.floor, ceil: Math.ceil,
+  round: Math.round, trunc: Math.trunc,
+  cot: (x) => 1 / Math.tan(x), sec: (x) => 1 / Math.cos(x), csc: (x) => 1 / Math.sin(x),
+  acot: (x) => Math.PI / 2 - Math.atan(x),
+  asec: (x) => Math.acos(1 / x), acsc: (x) => Math.asin(1 / x),
+  coth: (x) => 1 / Math.tanh(x), sech: (x) => 1 / Math.cosh(x), csch: (x) => 1 / Math.sinh(x),
+  log2: Math.log2, logx: null, // logx پایین‌تر دستی handle می‌شود (لگاریتم با پایهٔ دلخواه)
+  fact: null, gamma: null,                      // fact/gamma هم دستی
+  rand: Math.random, nrt: null,
 };
-const CONSTS = { pi: Math.PI, e: Math.E, tau: 2 * Math.PI };
+delete FUNCS.logx; delete FUNCS.fact; delete FUNCS.gamma; delete FUNCS.nrt;
+const CONSTS = { pi: Math.PI, e: Math.E, tau: 2 * Math.PI, phi: (1 + Math.sqrt(5)) / 2 };
 
 function tokenize(src) {
   const toks = [];
@@ -45,6 +57,9 @@ function tokenize(src) {
       let j = i;
       while (j < src.length && /[a-zA-Z0-9_]/.test(src[j])) j++;
       const w = src.slice(i, j).toLowerCase();
+      if (w === "mod" || w === "gcd" || w === "lcm" || w === "logx" || w === "nrt") {
+        toks.push({ t: "fn2", v: w }); i = j; continue;
+      }
       if (w in FUNCS) toks.push({ t: "func", v: w });
       else if (w in CONSTS) toks.push({ t: "num", v: CONSTS[w], sym: w });
       else if (w === "x") toks.push({ t: "var" });
@@ -53,8 +68,20 @@ function tokenize(src) {
       i = j;
       continue;
     }
+    if (c === ",") { toks.push({ t: "," }); i++; continue; }
     if ("+-*/^()!".includes(c)) { toks.push({ t: c }); i++; continue; }
     if (c === "%") { toks.push({ t: "pct" }); i++; continue; }
+    // v0.9: نمادهای پسوندی
+    // v0.9: نمادهای یونیکدِ ورودی
+    if (c === "π") { toks.push({ t: "num", v: Math.PI, sym: "pi" }); i++; continue; }
+    if (c === "τ") { toks.push({ t: "num", v: 2 * Math.PI, sym: "tau" }); i++; continue; }
+    if (c === "√") { toks.push({ t: "func", v: "sqrt" }); i++; continue; }
+    if (c === "²") { toks.push({ t: "postfix2", v: "sq" }); i++; continue; }
+    if (c === "³") { toks.push({ t: "postfix2", v: "cube" }); i++; continue; }
+    if (c === "⁻" && src[i + 1] === "¹") { toks.push({ t: "postfix2", v: "inv" }); i += 2; continue; }
+    if (c === "×") { toks.push({ t: "*" }); i++; continue; }
+    if (c === "÷") { toks.push({ t: "/" }); i++; continue; }
+    if (c === "−") { toks.push({ t: "-" }); i++; continue; }
     throw { code: "calcErrChar", vars: { v: c } };
   }
   return toks;
@@ -63,11 +90,16 @@ function tokenize(src) {
 // تبدیل به RPN؛ wrap: ضربِ ضمنی
 function parseToRPN(toks) {
   const out = [], ops = [];
-  const prec = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 4, u: 5 };
+  const prec = { "+": 1, "-": 1, "*": 2, "/": 2, "^": 4, u: 5, ",": 0 };
   const rightAssoc = { "^": true, u: true };
   let prevT = null; // نوعِ توکنِ قبلی: num/var/ans/')'/'!' → پسِ عملوند
   const afterOperand = () => prevT === "num" || prevT === "var" || prevT === "ans" || prevT === ")" || prevT === "!";
   for (const tk of toks) {
+    if (tk.t === "fn2") { ops.push(tk); prevT = "func"; continue; }
+    if (tk.t === "postfix2") {
+      if (!afterOperand()) throw { code: "calcErrPct" };
+      out.push(tk); prevT = "!"; continue;
+    }
     if (tk.t === "num" || tk.t === "var" || tk.t === "ans" || tk.t === "pct") {
       if (tk.t === "pct") {
         if (!afterOperand()) throw { code: "calcErrPct" };
@@ -90,12 +122,17 @@ function parseToRPN(toks) {
       while (ops.length && ops[ops.length - 1].t !== "(") out.push(ops.pop());
       if (!ops.length) throw { code: "calcErrParen" };
       ops.pop();
-      if (ops.length && ops[ops.length - 1].t === "func") out.push(ops.pop());
+      if (ops.length && (ops[ops.length - 1].t === "func" || ops[ops.length - 1].t === "fn2")) out.push(ops.pop());
       prevT = ")";
     } else if (tk.t === "!") {
       if (!afterOperand()) throw { code: "calcErrFact" };
       out.push({ t: "fact" });
       prevT = "!";
+    } else if (tk.t === ",") {
+      // تا رسیدن به '(' همه را خالی کن — آرگومانِ فعلی تمام شد
+      while (ops.length && ops[ops.length - 1].t !== "(") out.push(ops.pop());
+      if (!ops.length) throw { code: "calcErrParen" };
+      prevT = ",";
     } else { // عملگر + - * / ^
       const v = tk.v || tk.t; // توکنِ عملگر ممکن است v نداشته باشد
       const isUnary = v === "-" && !afterOperand();
@@ -103,7 +140,7 @@ function parseToRPN(toks) {
       else {
         while (ops.length) {
           const top = ops[ops.length - 1];
-          if (top.t === "(" || top.t === "func") break;
+          if (top.t === "(" || top.t === "func" || top.t === "fn2") break;
           const p1 = prec[v], p2 = prec[top.v];
           if (p2 > p1 || (p2 === p1 && !rightAssoc[v])) out.push(ops.pop());
           else break;
@@ -121,9 +158,21 @@ function parseToRPN(toks) {
   return out;
 }
 
+// توابعی که زاویه‌ای‌اند (ورودی) و خروجی‌شان زاویه است — با deg/rad/grad
+const ANGLE_IN = new Set(["sin", "cos", "tan", "cot", "sec", "csc"]);
+const ANGLE_OUT = new Set(["asin", "acos", "atan", "acot", "asec", "acsc"]);
+
+const gcd2 = (a, b) => {
+  a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+  while (b) { [a, b] = [b, a % b]; }
+  return a;
+};
+
 function evalRPN(rpn, { x = 0, ans = 0, deg = true } = {}) {
   const st = [];
-  const rad = (v) => (deg ? (v * Math.PI) / 180 : v);
+  const grad = document.getElementById("calcDeg")?.dataset.mode === "grad";
+  const toRad = (v) => (deg ? (v * Math.PI) / 180 : grad ? (v * Math.PI) / 200 : v);
+  const fromRad = (v) => (deg ? (v * 180) / Math.PI : grad ? (v * 200) / Math.PI : v);
   const fact = (n) => {
     if (n < 0 || Math.floor(n) !== n || n > 170) return NaN;
     let r = 1;
@@ -145,8 +194,23 @@ function evalRPN(rpn, { x = 0, ans = 0, deg = true } = {}) {
     } else if (tk.t === "func") {
       const a = st.pop();
       if (a === undefined) throw { code: "calcErrIncomplete" };
-      const v = ["sin", "cos", "tan"].includes(tk.v) ? rad(a) : a;
-      st.push(FUNCS[tk.v](v));
+      if (ANGLE_IN.has(tk.v)) st.push(FUNCS[tk.v](toRad(a)));
+      else if (ANGLE_OUT.has(tk.v)) st.push(fromRad(FUNCS[tk.v](a)));
+      else st.push(FUNCS[tk.v](a));
+    } else if (tk.t === "fn2") {
+      // v0.9: توابعِ دو-آرگومانی — logx(عدد, پایه)، nrt(عدد, ریشه)، mod، pow
+      const b = st.pop(), a = st.pop();
+      if (a === undefined || b === undefined) throw { code: "calcErrIncomplete" };
+      if (tk.v === "logx") st.push(Math.log(a) / Math.log(b));
+      else if (tk.v === "nrt") st.push(Math.sign(a) * Math.pow(Math.abs(a), 1 / b));
+      else if (tk.v === "mod") st.push(((a % b) + b) % b);
+      else if (tk.v === "gcd") st.push(gcd2(a, b));
+      else if (tk.v === "lcm") st.push(Math.abs(a * b) / gcd2(a, b));
+    } else if (tk.t === "postfix2") {
+      // v0.9: نمادهای پسوندیِ چند-حرفی: ²، ³، ⁻¹
+      const a = st.pop();
+      if (a === undefined) throw { code: "calcErrIncomplete" };
+      st.push(tk.v === "sq" ? a * a : tk.v === "cube" ? a * a * a : tk.v === "inv" ? 1 / a : NaN);
     } else {
       if (tk.v === "u") {
         const a = st.pop();
@@ -181,7 +245,12 @@ export function initCalc() {
   let mode = "simple";
   let expr = "";
   let ans = 0;
-  let deg = true;
+  let deg = true;          // v0.9: true=deg, false=rad, "grad"=گراد
+  let sciPage = 0;         // v0.9: صفحهٔ دومِ کی‌پدِ مهندسی (توابعِ پیشرفته)
+  // حافظهٔ M: MC / MR / M+ / M- / MS
+  let mem = 0;
+  try { mem = parseFloat(localStorage.getItem("calendi.calcMem") || "0") || 0; } catch {}
+  const saveMem = () => { try { localStorage.setItem("calendi.calcMem", String(mem)); } catch {} };
   const HKEY = "calendi.calcHistory";
   let history = [];
   try { history = JSON.parse(localStorage.getItem(HKEY) || "[]"); } catch {}
@@ -209,13 +278,29 @@ export function initCalc() {
       [key("1"), "", "1"], [key("2"), "", "2"], [key("3"), "", "3"], ["+", "op", "+"],
       ["±", "fn", "±"], [key("0"), "", "0"], [".", "", "."], ["=", "eq", "="],
     ];
-    const sci = [
-      [deg ? L("calcDegShort") : L("calcRadShort"), "fn w2", "angle"], ["(", "fn", "("], [")", "fn", ")"], ["C", "fn danger", "C"], ["⌫", "fn danger", "⌫"], ["÷", "op", "/"],
-      ["x!", "fn", "!"], ["x²", "fn", "^2"], ["xʸ", "fn", "^"], [key("7"), "", "7"], [key("8"), "", "8"], [key("9"), "", "9"], ["×", "op", "*"],
-      ["π", "fn", "pi"], ["e", "fn", "e"], ["√", "fn", "sqrt("], [key("4"), "", "4"], [key("5"), "", "5"], [key("6"), "", "6"], ["−", "op", "-"],
-      ["sin", "fn", "sin("], ["cos", "fn", "cos("], ["tan", "fn", "tan("], [key("1"), "", "1"], [key("2"), "", "2"], [key("3"), "", "3"], ["+", "op", "+"],
-      ["ln", "fn", "ln("], ["log", "fn", "log("], ["1/x", "fn", "^-1"], ["±", "fn", "±"], [key("0"), "", "0"], [".", "", "."], ["=", "eq w2", "="],
+    // فیلترِ ردیفِ آخرِ تکراری — به‌جایش ردیفِ کامل:
+    const sci1Rows = [
+      [deg === "grad" ? "GRAD" : deg ? "DEG" : "RAD", "fn w2 mode", "angle"], ["(", "fn", "("], [")", "fn", ")"], ["%", "fn", "%"], ["C", "fn danger", "C"], ["⌫", "fn danger", "⌫"], ["÷", "op", "/"],
+      ["2nd", "fn w2" + (sciPage ? " on" : ""), "page"], ["x²", "fn", "²"], ["xʸ", "fn", "^"], ["x!", "fn", "!"], ["MC", "fn", "MC"], ["MR", "fn", "MR"], ["×", "op", "*"],
+      ["√", "fn", "sqrt("], ["³√", "fn", "cbrt("], ["ⁿ√", "fn", "nrt("], ["M+", "fn", "M+"], ["M−", "fn", "M-"], ["±", "fn", "±"], ["−", "op", "-"],
+      ["sin", "fn", "sin("], ["cos", "fn", "cos("], ["tan", "fn", "tan("], ["π", "fn", "pi"], ["e", "fn", "e"], ["τ", "fn", "tau"], ["+", "op", "+"],
+      ["ln", "fn", "ln("], ["log", "fn", "log("], ["logᵦ", "fn", "logx("], [key("7"), "", "7"], [key("8"), "", "8"], [key("9"), "", "9"], ["ANS", "fn", "ans"],
+      ["sinh", "fn", "sinh("], ["cosh", "fn", "cosh("], ["tanh", "fn", "tanh("], [key("4"), "", "4"], [key("5"), "", "5"], [key("6"), "", "6"], ["mod", "fn", "mod("],
+      ["1/x", "fn", "⁻¹"], ["|x|", "fn", "abs("], ["exp", "fn", "exp("], [key("1"), "", "1"], [key("2"), "", "2"], [key("3"), "", "3"], ["+", "op", "+"],
+      ["⌊x⌋", "fn", "floor("], ["⌈x⌉", "fn", "ceil("], ["rnd", "fn", "rand"], [",", "fn", ","], [key("0"), "", "0"], [".", "", "."], ["=", "eq row2", "="],
     ];
+    // صفحهٔ ۲: معکوس‌ها، هایپربولیکِ معکوس، گام/علامت/رُند، gcd/lcm، فی، درصدخطا
+    const sci2 = [
+      [deg === "grad" ? "GRAD" : deg ? "DEG" : "RAD", "fn w2 mode", "angle"], ["(", "fn", "("], [")", "fn", ")"], ["%", "fn", "%"], ["C", "fn danger", "C"], ["⌫", "fn danger", "⌫"], ["÷", "op", "/"],
+      ["2nd", "fn w2 on", "page"], ["sin⁻¹", "fn", "asin("], ["cos⁻¹", "fn", "acos("], ["tan⁻¹", "fn", "atan("], ["MC", "fn", "MC"], ["MR", "fn", "MR"], ["×", "op", "*"],
+      ["cot", "fn", "cot("], ["sec", "fn", "sec("], ["csc", "fn", "csc("], ["M+", "fn", "M+"], ["M−", "fn", "M-"], ["±", "fn", "±"], ["−", "op", "-"],
+      ["cot⁻¹", "fn", "acot("], ["sec⁻¹", "fn", "asec("], ["csc⁻¹", "fn", "acsc("], ["π", "fn", "pi"], ["e", "fn", "e"], ["τ", "fn", "tau"], ["+", "op", "+"],
+      ["log₂", "fn", "log2("], ["10ˣ", "fn", "10^"], ["2ˣ", "fn", "2^"], [key("7"), "", "7"], [key("8"), "", "8"], [key("9"), "", "9"], ["ANS", "fn", "ans"],
+      ["sinh⁻¹", "fn", "asinh("], ["cosh⁻¹", "fn", "acosh("], ["tanh⁻¹", "fn", "atanh("], [key("4"), "", "4"], [key("5"), "", "5"], [key("6"), "", "6"], ["gcd", "fn", "gcd("],
+      ["round", "fn", "round("], ["trunc", "fn", "trunc("], ["sign", "fn", "sign("], [key("1"), "", "1"], [key("2"), "", "2"], [key("3"), "", "3"], ["+", "op", "+"],
+      ["gcd", "fn", "gcd("], ["lcm", "fn", "lcm("], ["φ", "fn", "phi"], [",", "fn", ","], [key("0"), "", "0"], [".", "", "."], ["=", "eq row2", "="],
+    ];
+    const sci = sciPage ? sci2 : sci1Rows;
     const keys = mode === "sci" ? sci : simple;
     el("calcKeypad").innerHTML = `<div class="calc-keys ${mode === "sci" ? "sci" : "simple"}">` +
       keys.map(([lbl, cls, act]) => `<button class="c ${cls}" data-act="${act}" data-lbl="${lbl}">${lbl}</button>`).join("") + `</div>`;
@@ -225,6 +310,8 @@ export function initCalc() {
   function updateDisplay(result, err) {
     const ex = el("calcExpr");
     if (ex) ex.textContent = expr ? D(expr).replace(/\*/g, "×").replace(/-/g, "−") : (getLang() === "fa" ? "۰" : "0");
+    const mi = el("calcMemInd");
+    if (mi) { mi.style.display = mem !== 0 ? "" : "none"; }
     const r = el("calcResult");
     if (r) {
       if (err) { r.textContent = "⚠ " + err; r.className = "calc-result err"; }
@@ -238,7 +325,11 @@ export function initCalc() {
       h.style.display = history.length ? "" : "none";
     }
     const dg = el("calcDeg");
-    if (dg) { dg.style.display = mode === "sci" ? "" : "none"; dg.textContent = L(deg ? "calcAngleDeg" : "calcAngleRad"); }
+    if (dg) {
+      dg.style.display = mode === "sci" ? "" : "none";
+      dg.dataset.mode = deg === "grad" ? "grad" : deg ? "deg" : "rad";
+      dg.textContent = L(deg === "grad" ? "calcAngleGrad" : deg ? "calcAngleDeg" : "calcAngleRad");
+    }
   }
 
   function press(act) {
@@ -255,8 +346,16 @@ export function initCalc() {
       }
       if (act === "C") expr = "";
       else if (act === "⌫") expr = expr.slice(0, -1);
-      else if (act === "angle") { deg = !deg; }
+      else if (act === "angle") { deg = deg === true ? false : deg === false ? "grad" : true; renderKeypad(); updateDisplay(); return; }
+      else if (act === "page") { sciPage = sciPage ? 0 : 1; renderKeypad(); updateDisplay(); return; }   // v0.9: 2nd
       else if (act === "±") expr += "-";
+      // v0.9: حافظه
+      else if (act === "MC") { mem = 0; saveMem(); updateDisplay(); return; }
+      else if (act === "MR") { expr += String(mem); }
+      else if (act === "MS") { try { mem = evalExpr(expr || "0", { ans, deg }); saveMem(); } catch {} updateDisplay(); return; }
+      else if (act === "M+") { try { mem += evalExpr(expr || "0", { ans, deg }); saveMem(); } catch {} updateDisplay(); return; }
+      else if (act === "M-") { try { mem -= evalExpr(expr || "0", { ans, deg }); saveMem(); } catch {} updateDisplay(); return; }
+      else if (act === "ans") { expr += "ans"; }
       else expr += act;
       try { updateDisplay(evalExpr(expr, { ans, deg })); }
       catch { updateDisplay(); }
@@ -272,7 +371,7 @@ export function initCalc() {
     if (hb) { expr = history[+hb.dataset.hi].e; updateDisplay(); return; }
     const b = e.target.closest(".calc-keys button");
     if (b) { press(b.dataset.act); return; }
-    if (e.target.closest("#calcDeg")) { deg = !deg; updateDisplay(); }
+    if (e.target.closest("#calcDeg")) { deg = deg === true ? false : deg === false ? "grad" : true; updateDisplay(); }
   });
 
   root.addEventListener("keydown", (e) => {
@@ -280,7 +379,7 @@ export function initCalc() {
     if (e.key === "Enter") { press("="); e.preventDefault(); }
     else if (e.key === "Backspace") { press("⌫"); e.preventDefault(); }
     else if (e.key === "Escape") { press("C"); e.preventDefault(); }
-    else if (/^[0-9.+\-*/^()%!]$/.test(e.key)) {
+    else if (/^[0-9.+\-*/^()%!,²³]$/.test(e.key) || e.key === "⁻¹" || e.key === "π") {
       expr += e.key;
       try { updateDisplay(evalExpr(expr, { ans, deg })); } catch { updateDisplay(); }
       e.preventDefault();

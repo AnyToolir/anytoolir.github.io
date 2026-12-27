@@ -120,9 +120,8 @@ function render() {
   const lang = getLang();
   const fz = currentFromZone(), tz = currentToZone();
 
-  // عنوان و توضیح
+  // عنوان
   $("tzTitle").textContent = L("tzTitle");
-  $("tzSub").textContent = L("tzSub");
 
   // گزینه‌ها
   const opts = ZONES.map((z) =>

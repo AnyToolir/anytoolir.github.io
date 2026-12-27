@@ -1347,6 +1347,22 @@ dialog.settings form { display: grid; gap: 12px; }
 .calc-keys { display: grid; gap: 7px; }
 .calc-keys.simple { grid-template-columns: repeat(4, 1fr); }
 .calc-keys.sci { grid-template-columns: repeat(7, 1fr); }
+/* v0.9: مهندسیِ کامل */
+.calc-keys .c.mode { color: var(--accent); font-weight: 800; letter-spacing: .5px; }
+.calc-keys .c.fn.on { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--accent); border-color: var(--accent); }
+.calc-keys .c.eq.row2 { grid-row: span 2; }
+.calc-mem-ind {
+  font-size: .68rem;
+  color: var(--accent);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  position: absolute;
+  inset-inline-end: 10px;
+  top: 8px;
+}
+.calc-display { position: relative; }
 .calc-keys .c {
   border: 1px solid var(--line);
   border-radius: 12px;

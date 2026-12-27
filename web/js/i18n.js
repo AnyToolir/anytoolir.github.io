@@ -209,6 +209,7 @@ export const STRINGS = {
     calcErrIncomplete: "عبارت ناقص",
     calcErrNaN: "نتیجهٔ تعریف‌نشده",
     calcDegShort: "Deg",
+    calcAngleGrad: "حالت زاویه: گراد (Grad)",
     calcRadShort: "Rad",
 
     /* ─── کارت به کارت ─── */
@@ -690,6 +691,7 @@ export const STRINGS = {
     calcModeGraph: "Graph",
     calcAngleDeg: "Angle mode: Degrees (Deg)",
     calcAngleRad: "Angle mode: Radians (Rad)",
+
     calcHistTitle: "Recall",
     calcGraphHelp: "💡 Drag to pan; scroll or pinch to zoom; hover to trace values. Functions: sin, cos, tan, ln, log, sqrt, abs, x, pi, e, !, ^.",
     calcGraphPlaceholder: "f{v}(x) = e.g. sin(x)",
@@ -705,6 +707,7 @@ export const STRINGS = {
     calcErrIncomplete: "Incomplete expression",
     calcErrNaN: "Undefined result",
     calcDegShort: "Deg",
+    calcAngleGrad: "Angle mode: Gradians (Grad)",
     calcRadShort: "Rad",
 
     /* Card fees */
