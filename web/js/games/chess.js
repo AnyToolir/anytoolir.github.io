@@ -183,6 +183,6 @@ export function startChess({ status, board, controls, legend }) {
 
   render();
   drawLegend();
-  update("نوبت شما — مهرهٔ سپید را بزنید");
+  update(L("gChYourTurn"));
   return () => {};
 }

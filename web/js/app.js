@@ -280,7 +280,7 @@ function applyLang() {
     b.textContent = L(b.dataset.f === "all" ? "feeSvcAll" : b.dataset.f === "fixed" ? "feeSvcFixed" : "feeSvcDep");
   });
   const fv = document.getElementById("footerVersion");
-  if (fv) fv.textContent = "v0.9.0";
+  if (fv) fv.textContent = "v0.9.1";
   updateLiteratureLang(state.lang, D);
   // تنظیمات
   const dlg = $("settingsDlg");
@@ -748,7 +748,7 @@ function doSearch() {
       };
       const month = monthsFa[r.cal][r.month - 1];
       const dateChip = state.lang === "fa" ? `${D(r.day)} ${month}` : `${month} ${D(r.day)}`;
-      btn.innerHTML = `<span>${state.lang === "fa" ? r.fa : r.en}${r.holiday ? " — " + L("official") : ""}</span><span class="sr-date">${dateChip}</span>`;
+      btn.innerHTML = `<span>${state.lang === "fa" ? r.fa : r.en}${r.holiday ? "، " + L("official") : ""}</span><span class="sr-date">${dateChip}</span>`;
       btn.addEventListener("click", () => jumpToOccasion(r));
       li.appendChild(btn);
       ul.appendChild(li);

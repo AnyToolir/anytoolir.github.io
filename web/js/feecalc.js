@@ -314,7 +314,7 @@ export function initFeeCalc() {
       </div>
       <div class="fr-note">ℹ️ ${fa
         ? `مقصد مبلغ کاملِ تراکنش را دریافت می‌کند؛ عددِ بالا ${method.totalMode === "pos" ? "فقط مبلغ خرید است و کارمزد جداگانه از پذیرنده گرفته می‌شود" : "جمعِ مبلغ تراکنش و کارمزدِ کسرشده از حسابِ فرستنده است"}.`
-        : `The recipient gets the full amount; the figure above ${method.totalMode === "pos" ? "is the purchase amount only — the fee is charged to the merchant separately" : "is the transaction amount plus the fee debited from the sender"}.`}</div>`;
+        : `The recipient gets the full amount; the figure above ${method.totalMode === "pos" ? "is the purchase amount only، the fee is charged to the merchant separately" : "is the transaction amount plus the fee debited from the sender"}.`}</div>`;
   }
 
   function renderCompare() {
@@ -331,7 +331,7 @@ export function initFeeCalc() {
         ${best ? `<em>${fa ? "ارزان‌ترین" : "cheapest"}</em>` : ""}
       </div>`;
     }).join("");
-    box.innerHTML = `<h3>${fa ? "💡 برای همین مبلغ — هزینهٔ روش‌های انتقال کنارِ هم" : "💡 For this amount — transfer methods side by side"}</h3><div class="fc-grid">${items}</div><p class="fc-cap">${fa ? "مقایسه بر اساس مبلغ" : "Compared for"} ${fmt(amount)} ${toman()}.</p>`;
+    box.innerHTML = `<h3>${fa ? "💡 برای همین مبلغ، هزینهٔ روش‌های انتقال کنارِ هم" : "💡 For this amount, transfer methods side by side"}</h3><div class="fc-grid">${items}</div><p class="fc-cap">${fa ? "مقایسه بر اساس مبلغ" : "Compared for"} ${fmt(amount)} ${toman()}.</p>`;
   }
 
   function renderCaps() {

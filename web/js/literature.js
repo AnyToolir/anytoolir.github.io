@@ -3,6 +3,7 @@
 // متون اصیل از گنجور؛ نمونهٔ پیش‌فرض هر روز بر پایهٔ JDN می‌چرخد و «نمونهٔ دیگر» تصادفی می‌چرخاند.
 
 import { LITERATURE } from "./literature-data.js";
+import { getLang } from "./i18n.js";
 
 const state = {
   lang: "fa",
@@ -23,8 +24,8 @@ const POETS = [
   { key: "rumi", fa: "مولوی", en: "Rumi", book: "دیوانِ شمس", kind: "poem", icon: "🕯️", seed: 67 },
   { key: "nezami", fa: "نظامی گنجوی", en: "Nezami", book: "خمسه", kind: "poem", icon: "👑", seed: 73 },
   { key: "babataher", fa: "بابا طاهر", en: "Baba Tahir", book: "دوبیتی‌ها", kind: "poem", icon: "🪶", seed: 79 },
-  { key: "roodaki", fa: "رودکی سمرقندی", en: "Rudaki", book: "دیوان — پراکنده‌ها", kind: "poem", icon: "🎵", seed: 83 },
-  { key: "saeb", fa: "صائب تبریزی", en: "Saib", book: "دیوان — غزل‌ها", kind: "poem", icon: "🪞", seed: 89 },
+  { key: "roodaki", fa: "رودکی سمرقندی", en: "Rudaki", book: "دیوان، پراکنده‌ها", kind: "poem", icon: "🎵", seed: 83 },
+  { key: "saeb", fa: "صائب تبریزی", en: "Saib", book: "دیوان، غزل‌ها", kind: "poem", icon: "🪞", seed: 89 },
   { key: "ouhadi", fa: "اوحدی مراغه‌ای", en: "Ouhadi", book: "جامِ جم", kind: "poem", icon: "💎", seed: 97 },
 ];
 
@@ -83,9 +84,10 @@ function poetName(poet) {
 }
 
 function pieceSub(poet, item) {
-  if (poet.kind === "story") return `${poet.book} — ${item.era}`;
-  if (poet.kind === "ghazal") return `${poet.book} — ${L("litGhazalOf").replace("{v}", num(item.n))}`;
-  return `${poet.book}${item.sub ? " — " + item.sub : ""}`;
+  const c = getLang() === "fa" ? "، " : ", ";
+  if (poet.kind === "story") return `${poet.book}${c}${item.era}`;
+  if (poet.kind === "ghazal") return `${poet.book}${c}${L("litGhazalOf").replace("{v}", num(item.n))}`;
+  return `${poet.book}${item.sub ? c + item.sub : ""}`;
 }
 
 /* ─── رندر کارت‌ها: شعرِ کامل + تفسیر ─── */
@@ -196,7 +198,7 @@ function openList(poetKey) {
   if (!poet) return;
   const list = itemsOf(poet);
   els.list.dataset.poet = poetKey;
-  els.list.querySelector("h3").textContent = `${poet.icon} ${poetName(poet)} — ${poet.book}`;
+  els.list.querySelector("h3").textContent = `${poet.icon} ${poetName(poet)}${getLang() === "fa" ? "، " : ", "}${poet.book}`;
   const blocks = list.map((item, idx) => {
     const title = poet.kind === "story" ? item.title : poet.kind === "ghazal" ? L("litGhazalOf").replace("{v}", num(item.n)) : item.sub || `—`;
     return itemHTML(idx, title, item.m1);

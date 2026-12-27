@@ -113,7 +113,8 @@ function currentFromZone() { return zoneById(fromZone); }
 /* ─── رندر ─── */
 
 function zoneLabel(z) {
-  return `${pick(z.city)} · ${pick(z.country)} — ${z.abbr} (UTC${offsetStr(z.utc)})`;
+  const c = getLang() === "fa" ? "، " : ", ";
+  return `${pick(z.city)} · ${pick(z.country)}${c}${z.abbr} (UTC${offsetStr(z.utc)})`;
 }
 
 function render() {
@@ -125,10 +126,10 @@ function render() {
 
   // گزینه‌ها
   const opts = ZONES.map((z) =>
-    `<option value="${z.id}"${z.id === fromZone ? " selected" : ""}>${pick(z.city)} — ${pick(z.country)} (${z.abbr} UTC${offsetStr(z.utc)})</option>`).join("");
+    `<option value="${z.id}"${z.id === fromZone ? " selected" : ""}>${pick(z.city)}${getLang() === "fa" ? "، " : ", "}${pick(z.country)} (${z.abbr} UTC${offsetStr(z.utc)})</option>`).join("");
   $("tzFromSel").innerHTML = opts;
   $("tzToSel").innerHTML = ZONES.map((z) =>
-    `<option value="${z.id}"${z.id === toZone ? " selected" : ""}>${pick(z.city)} — ${pick(z.country)} (${z.abbr} UTC${offsetStr(z.utc)})</option>`).join("");
+    `<option value="${z.id}"${z.id === toZone ? " selected" : ""}>${pick(z.city)}${getLang() === "fa" ? "، " : ", "}${pick(z.country)} (${z.abbr} UTC${offsetStr(z.utc)})</option>`).join("");
 
   // ساعت و تاریخ
   $("tzTimeLabel").textContent = L("tzTime");
@@ -196,8 +197,9 @@ function render() {
   $("tzDiffNote").textContent = diffTxt;
 
   // برچسب‌های مبدا/مقصد
-  $("tzFromLbl").textContent = `${L("tzFrom")} — ${pick(fz.city)} (${fz.abbr}${dstFrom ? " · " + L("tzDST") : ""})`;
-  $("tzToLbl").textContent = `${L("tzTo")} — ${pick(tz.city)} (${tz.abbr}${dstTo ? " · " + L("tzDST") : ""})`;
+  const cl = getLang() === "fa" ? "، " : ", ";
+  $("tzFromLbl").textContent = `${L("tzFrom")}${cl}${pick(fz.city)} (${fz.abbr}${dstFrom ? " · " + L("tzDST") : ""})`;
+  $("tzToLbl").textContent = `${L("tzTo")}${cl}${pick(tz.city)} (${tz.abbr}${dstTo ? " · " + L("tzDST") : ""})`;
 
   // سوال‌های رایج
   renderFaq(fz, tz);

@@ -253,7 +253,7 @@ function render() {
     cell(L("wxFeels"), D(Math.round(c.apparent_temperature)), "°"),
     cell(L("wxHumidity"), D(c.relative_humidity_2m), "%"),
     cell(L("wxWind"), `${D(Math.round(c.wind_speed_10m))} ${L("wxKmh")}`, ""),
-    cell(L("wxWind") + " — " + L("wxWindFrom", { v: dir.name }), `${dir.arrow} ${D(Math.round(c.wind_direction_10m || 0))}°`),
+    cell(L("wxWind") + "، " + L("wxWindFrom", { v: dir.name }), `${dir.arrow} ${D(Math.round(c.wind_direction_10m || 0))}°`),
   ].join("");
   const more = [
     cell(L("wxGust"), D(Math.round(c.wind_gusts_10m || 0)), L("wxKmh")),
