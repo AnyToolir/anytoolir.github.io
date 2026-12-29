@@ -35,4 +35,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://anytoolir.github.io/AnyTool/sitemap.xml
+Sitemap: https://anytoolir.github.io/sitemap.xml

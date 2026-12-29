@@ -26,9 +26,9 @@ AnyTool یک وب‌اپلیکیشنِ فارسی (PWA) است که بدونِ �
 
 ## آدرس‌ها
 
-- وب: https://anytoolir.github.io/AnyTool/
-- اندروید: https://github.com/AnyToolir/AnyTool/releases
-- کد: https://github.com/AnyToolir/AnyTool
+- وب: https://anytoolir.github.io/
+- اندروید: https://github.com/AnyToolir/anytoolir.github.io/releases
+- کد: https://github.com/AnyToolir/anytoolir.github.io
 
 ## پرسش‌های متداول
 

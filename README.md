@@ -8,14 +8,14 @@
 
 تقویمِ سه‌گانه · اوقات شرعی · قبله‌نما · تبدیل تاریخ، واحد و ساعت · ماشین‌حسابِ مهندسی · کارمزدِ کارت به کارت · آب‌وهوای زنده · یادداشت · شخصی‌سازی · ادبیات · ۷ بازیِ ایرانی
 
-[![Release](https://img.shields.io/github/v/tag/AnyToolir/AnyTool?label=%D9%86%D8%B3%D8%AE%D9%87&color=e2b04a)](https://github.com/AnyToolir/AnyTool/releases)
-[![CI](https://github.com/AnyToolir/AnyTool/actions/workflows/ci.yml/badge.svg)](https://github.com/AnyToolir/AnyTool/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/website?url=https%3A%2F%2Fanytoolir.github.io%2FAnyTool%2F&label=%D8%B3%D8%A7%DB%8C%D8%AA&color=4fb8a8)](https://anytoolir.github.io/AnyTool/)
+[![Release](https://img.shields.io/github/v/tag/AnyToolir/anytoolir.github.io?label=%D9%86%D8%B3%D8%AE%D9%87&color=e2b04a)](https://github.com/AnyToolir/anytoolir.github.io/releases)
+[![CI](https://github.com/AnyToolir/anytoolir.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/AnyToolir/anytoolir.github.io/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/website?url=https%3A%2F%2Fanytoolir.github.io%2F&label=%D8%B3%D8%A7%DB%8C%D8%AA&color=4fb8a8)](https://anytoolir.github.io/)
 [![License](https://img.shields.io/badge/%D9%85%D8%AC%D9%88%D8%B2-MIT-4fb8a8)](LICENSE)
 [![Platform](https://img.shields.io/badge/%D8%B3%DA%A9%D9%88-Web%20%7C%20Android-10131b)](#-نصب-و-اجرا)
 
-**🌐 سایت:** [anytoolir.github.io/AnyTool](https://anytoolir.github.io/AnyTool/) — نصب‌شدنی به‌عنوان PWA و کامل آفلاین
-**📱 اندروید:** [آخرین APK از Releases](https://github.com/AnyToolir/AnyTool/releases/latest)
+**🌐 سایت:** [anytoolir.github.io](https://anytoolir.github.io/) — نصب‌شدنی به‌عنوان PWA و کامل آفلاین
+**📱 اندروید:** [آخرین APK از Releases](https://github.com/AnyToolir/anytoolir.github.io/releases/latest)
 
 </div>
 
@@ -64,7 +64,7 @@ AnyTool یک جعبه‌ابزارِ آنلاینِ فارسی است که **م�
 | ![ماشین حساب](.github/assets/v6_calc-fa.png) | ![نمودار](.github/assets/v6_graph-fa.png) |
 | کارمزدِ کارت به کارت | تعرفهٔ ۱۴۰۵ |
 |:---:|:---:|
-| ![کارت به کارت](.github/assets/v6_fee-fa.png) | [نمایش در سایت](https://anytoolir.github.io/AnyTool/) |
+| ![کارت به کارت](.github/assets/v6_fee-fa.png) | [نمایش در سایت](https://anytoolir.github.io/) |
 
 </div>
 
@@ -130,7 +130,7 @@ cd android && ./gradlew assembleDebug
 # خروجی: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-یا مستقیم [APK آماده](https://github.com/AnyToolir/AnyTool/releases/latest) (اندروید ۸ به بالا، همهٔ معماری‌ها).
+یا مستقیم [APK آماده](https://github.com/AnyToolir/anytoolir.github.io/releases/latest) (اندروید ۸ به بالا، همهٔ معماری‌ها).
 
 ### PWA روی موبایل
 
@@ -178,7 +178,7 @@ PRها خوش‌آمدند! برای تغییرِ بزرگ‌تر اول یک Is
 
 **ساخته شده با ❤ برای ایران توسط [امیر متفکر](https://amirmotefaker.ir)**
 
-[گیت‌هاب](https://github.com/AnyToolir/AnyTool) · [سایت](https://anytoolir.github.io/AnyTool/) · [دانلود APK](https://github.com/AnyToolir/AnyTool/releases/latest)
+[گیت‌هاب](https://github.com/AnyToolir/anytoolir.github.io) · [سایت](https://anytoolir.github.io/) · [دانلود APK](https://github.com/AnyToolir/anytoolir.github.io/releases/latest)
 
 </div>
 

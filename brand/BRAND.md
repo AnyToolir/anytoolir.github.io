@@ -15,7 +15,7 @@
 | نشانی | نقش |
 | --- | --- |
 | **anytool.ir** | دامنهٔ اصلی برند |
-| anytoolir.github.io/AnyTool | میزبانی فعلی (GitHub Pages) |
+| anytoolir.github.io | میزبانی فعلی (GitHub Pages) |
 
 ## نشان
 

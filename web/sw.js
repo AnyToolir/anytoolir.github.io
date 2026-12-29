@@ -1,7 +1,7 @@
 // ═══ AnyTool — سرویس‌ورکر (کارکرد آفلاین PWA) ═══
 // نسخهٔ کش را با هر تغییر در دارایی‌ها بالا ببرید.
 
-const CACHE = "anytool-v16";
+const CACHE = "anytool-v17";
 const ASSETS = [
   "./",
   "./index.html",

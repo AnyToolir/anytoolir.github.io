@@ -14,20 +14,20 @@
 از پوشهٔ ریشهٔ پروژه (`anytool/`):
 
 ```bash
-git remote add origin https://github.com/AnyToolir/AnyTool.git
+git remote add origin https://github.com/AnyToolir/anytoolir.github.io.git
 git push -u origin main
 ```
 
-(ریپو `AnyToolir/AnyTool` را از قبل در github.com/organizations/AnyToolir/repositories/new
+(ریپو `AnyToolir/anytoolir.github.io` را از قبل در github.com/organizations/AnyToolir/repositories/new
 ساخته باشید — **بدون** README/LICENSE اولیه؛ یا با gh:
-`gh repo create AnyToolir/AnyTool --public --source=. --push`)
+`gh repo create AnyToolir/anytoolir.github.io --public --source=. --push`)
 
 ## ۲) فعال‌سازی GitHub Pages (یک‌بار)
 
 در مرورگر: **Settings → Pages → Build and deployment → Source: GitHub Actions** ✅
 
 ورک‌فلوی `Deploy website to GitHub Pages` اجرا می‌شود و سایت در
-`https://anytoolir.github.io/AnyTool/` بالا می‌آید (اولین بار ~۲ دقیقه).
+`https://anytoolir.github.io/` بالا می‌آید (اولین بار ~۲ دقیقه).
 از آن به بعد با هر push به `main` خودکار به‌روز می‌شود.
 
 ## ۳) اتصال دامنهٔ anytool.ir (اختیاری اما پیشنهادی)
@@ -38,7 +38,7 @@ git push -u origin main
      `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153`
    - (یا رکورد CNAME برای `www` به `anytoolir.github.io`)
 3. صبر کنید تا DNS فعال شود؛ GitHub خودش فایل `CNAME` را می‌سازد و «Enforce HTTPS» را روشن کنید.
-4. `anytool.ir` را در DNS خود به `anytool.ir` ریدایرکت دائمی (۳۰۱) کنید.
+4. `www.anytool.ir` را در DNS خود به `anytool.ir` ریدایرکت دائمی (۳۰۱) کنید.
 
 از این پس سایت روی **https://anytool.ir** سرو می‌شود.
 
