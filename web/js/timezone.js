@@ -1,6 +1,6 @@
-// ═══ کلندی — تبدیل ساعت (منطقهٔ زمانی) v0.8 ═══
+// ═══ AnyTool — تبدیل ساعت (منطقهٔ زمانی) v0.8 ═══
 // مبدلِ ساعتِ بینِ منطقه‌های زمانیِ دنیا با پشتیبانیِ کاملِ ساعتِ تابستانی (DST)
-// به سبکِ keyeh.app/tools/timezone-converter ولی یکپارچه با کلندی:
+// به سبکِ keyeh.app/tools/timezone-converter ولی یکپارچه با AnyTool:
 // انتخابِ مبدا/مقصد، ساعت و تاریخ، ±۳۰ دقیقه، جابه‌جایی، اختلافِ دو منطقه،
 // ساعتِ زندهٔ محلی، لینکِ اشتراک‌گذاری و سوال‌های رایج.
 // کاملاً آفلاین — همهٔ محاسبات با Intl API خودِ مرورگر.
@@ -292,7 +292,7 @@ export function initTimeZone() {
     if (h[5]) dateISO = h[5];
   }
 
-  document.addEventListener("calendi:lang", render);
+  document.addEventListener("anytool:lang", render);
   render();
 }
 

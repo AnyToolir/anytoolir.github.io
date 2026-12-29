@@ -1,4 +1,4 @@
-// ═══ کلندی — تبدیل واحد v0.7.2 ═══
+// ═══ AnyTool — تبدیل واحد v0.7.2 ═══
 // مبدلِ کاملِ واحدها بر پایهٔ ساختارِ mconverter/bahesab: ۲۲ دسته،
 // از طول و جرم تا دادهٔ دیجیتال و پیشوندهای SI.
 // هر واحد یا «ضریب» (f) دارد نسبت به واحدِ پایهٔ دسته، یا توابعِ
@@ -474,6 +474,6 @@ export function initUnitConv() {
     if (e.key === "Enter") { e.preventDefault(); convert(); }
   });
 
-  document.addEventListener("calendi:lang", renderAll);
+  document.addEventListener("anytool:lang", renderAll);
   renderAll();
 }

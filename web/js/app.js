@@ -1,7 +1,7 @@
-// ═══════════ کلندی — منطق اصلی برنامه (وب) ═══════════
+// ═══════════ AnyTool — منطق اصلی برنامه (وب) ═══════════
 // تمام محاسبات توسط هستهٔ Rust (WASM) انجام می‌شود؛ این فایل فقط رابط کاربری است.
 
-import init, { handle, core_version } from "../pkg/calendi_wasm.js";
+import init, { handle, core_version } from "../pkg/anytool_wasm.js";
 import { t, faDigits, enDigits, num, D, setLang, getLang, setDigitsMode } from "./i18n.js";
 import { initLiterature, updateLiteratureLang } from "./literature.js";
 import { initCalc } from "./calc.js";
@@ -32,7 +32,7 @@ function toast(msg) {
 
 function store(key, fallback) {
   try {
-    const v = localStorage.getItem(`calendi.${key}`);
+    const v = localStorage.getItem(`anytool.${key}`);
     return v === null ? fallback : JSON.parse(v);
   } catch {
     return fallback;
@@ -40,7 +40,7 @@ function store(key, fallback) {
 }
 function save(key, value) {
   try {
-    localStorage.setItem(`calendi.${key}`, JSON.stringify(value));
+    localStorage.setItem(`anytool.${key}`, JSON.stringify(value));
   } catch {}
 }
 
@@ -123,7 +123,7 @@ async function boot() {
   // v0.9: تقویمِ پیش‌فرضِ زبان — بوت: بدونِ قفلِ دستی، دنبالِ زبان
   {
     const want = state.lang === "en" ? "greg" : "jalali";
-    if (state.cal !== want && !localStorage.getItem("calendi.calLock")) {
+    if (state.cal !== want && !localStorage.getItem("anytool.calLock")) {
       state.cal = want;
       save("cal", want);
     }
@@ -224,9 +224,9 @@ function applyLang() {
   document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
   $("langLabel").textContent = state.lang === "fa" ? "EN" : "فا";
   $("brandTag").textContent = L("brandTag");
-  document.querySelector(".brand-text strong").textContent = state.lang === "fa" ? "کلندی" : "Calendi";
+  document.querySelector(".brand-text strong").textContent = state.lang === "fa" ? "AnyTool" : "AnyTool";
   // عنوان صفحه
-  document.title = state.lang === "fa" ? "کلندی | تقویم فارسی" : "Calendi | Persian Calendar";
+  document.title = state.lang === "fa" ? "AnyTool | جعبه‌ابزار آنلاین فارسی، تقویم و ابزارهای روزمره" : "AnyTool | The Persian Online Toolbox — Calendar, Prayer Times & Everyday Tools";
   // زبانه‌ها و متن‌های ثابت
   const tabs = { calendar: "tabCalendar", convert: "tabConvert", timezone: "tabTimezone", calc: "tabCalc", fee: "tabFee", unit: "tabUnit", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes" };
   // زیرتب‌های اوقات شرعی (اوقات / قبله)
@@ -833,7 +833,7 @@ function bindEvents() {
     const chip = e.target.closest(".cal-chip");
     if (!chip) return;
     state.calLock = true;   // v0.9: انتخابِ دستی — دیگر دنبالِ زبان نرو
-    try { localStorage.setItem("calendi.calLock", "1"); } catch {}
+    try { localStorage.setItem("anytool.calLock", "1"); } catch {}
     state.cal = chip.dataset.cal;
     save("cal", state.cal);
     document.querySelectorAll(".cal-chip").forEach((c) => c.classList.toggle("active", c === chip));
@@ -852,7 +852,7 @@ function bindEvents() {
     const text = state.lang === "fa" ? cell.titleFa : cell.titleEn;
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Calendi", text, url });
+        await navigator.share({ title: "AnyTool", text, url });
       } else {
         await navigator.clipboard.writeText(url);
         toast(L("shareCopied"));
@@ -987,7 +987,7 @@ function bindEvents() {
   });
 
   // تغییرِ یادداشت‌ها → نقطه‌های تقویم
-  document.addEventListener("calendi:notes", () => renderMonth());
+  document.addEventListener("anytool:notes", () => renderMonth());
 
   // hash
   window.addEventListener("hashchange", () => {

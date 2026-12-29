@@ -1,4 +1,4 @@
-// ═══ کلندی — شطرنج (کاربر سپید vs کامپیوتر سیاه) v0.4 ═══
+// ═══ AnyTool — شطرنج (کاربر سپید vs کامپیوتر سیاه) v0.4 ═══
 // قواعد بازی با chess.js (BSD-2) و هوش مصنوعی minimax با هرس آلفا-بتا.
 
 import { renderLegend, clearBoard, delay, faNum } from "./ui.js";

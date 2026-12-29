@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">کلندی</string>
+    <string name="app_name">AnyTool</string>
     <string name="tab_calendar">تقویم</string>
     <string name="tab_convert">تبدیل</string>
     <string name="tab_prayer">اوقات شرعی</string>

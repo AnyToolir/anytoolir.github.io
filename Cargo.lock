@@ -15,7 +15,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
-name = "calendi-core"
+name = "anytool-core"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -23,18 +23,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "calendi-jni"
+name = "anytool-jni"
 version = "0.1.0"
 dependencies = [
- "calendi-core",
+ "anytool-core",
  "jni",
 ]
 
 [[package]]
-name = "calendi-wasm"
+name = "anytool-wasm"
 version = "0.1.0"
 dependencies = [
- "calendi-core",
+ "anytool-core",
  "wasm-bindgen",
 ]
 

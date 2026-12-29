@@ -1,6 +1,6 @@
-# Calendi JSON API
+# AnyTool JSON API
 
-لایهٔ `calendi-core::api` یک API JSON مشترک ارائه می‌کند که از WASM (وب) و JNI
+لایهٔ `anytool-core::api` یک API JSON مشترک ارائه می‌کند که از WASM (وب) و JNI
 (اندروید) با همان شکل فراخوانی می‌شود. همهٔ کلیدهای درخواست **snake_case** هستند و
 برچسب درخواست با کلید `t` مشخص می‌شود. خطاها به‌صورت `{"error": "..."}`.
 

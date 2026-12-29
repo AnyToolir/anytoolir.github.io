@@ -1,4 +1,4 @@
-// ═══ کلندی — منوی بازی‌ها v0.7 ═══
+// ═══ AnyTool — منوی بازی‌ها v0.7 ═══
 // هفت بازیِ محلی و آفلاین: شطرنج، نرد، حکم، دومینو، دوز، منچ و مار و پله.
 // دو‌زبانه — عنوان و رشته‌ها با i18n.
 
@@ -78,7 +78,7 @@ function renderGameCards() {
 export function initGames() {
   const dlg = document.getElementById("gameDlg");
   renderGameCards();
-  document.addEventListener("calendi:lang", renderGameCards);
+  document.addEventListener("anytool:lang", renderGameCards);
   document.getElementById("gamesSection").addEventListener("click", (e) => {
     const card = e.target.closest("[data-game]");
     if (card) openGame(card.dataset.game);

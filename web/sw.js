@@ -1,7 +1,7 @@
-// ═══ کلندی — سرویس‌ورکر (کارکرد آفلاین PWA) ═══
+// ═══ AnyTool — سرویس‌ورکر (کارکرد آفلاین PWA) ═══
 // نسخهٔ کش را با هر تغییر در دارایی‌ها بالا ببرید.
 
-const CACHE = "calendi-v15";
+const CACHE = "anytool-v16";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,8 +26,8 @@ const ASSETS = [
   "./js/games/hokm.js",
   "./js/games/domino.js",
   "./js/vendor/chess.min.js",
-  "./pkg/calendi_wasm.js",
-  "./pkg/calendi_wasm_bg.wasm",
+  "./pkg/anytool_wasm.js",
+  "./pkg/anytool_wasm_bg.wasm",
   "./fonts/Shabnam-Regular.woff2",
   "./fonts/Shabnam-Medium.woff2",
   "./fonts/Shabnam-Bold.woff2",

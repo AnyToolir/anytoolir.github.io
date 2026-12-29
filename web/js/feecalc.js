@@ -1,4 +1,4 @@
-// ═══ کلندی — محاسبهٔ کارمزد کارت به کارت و خدمات بانکی v0.7 ═══
+// ═══ AnyTool — محاسبهٔ کارمزد کارت به کارت و خدمات بانکی v0.7 ═══
 // عینِ ماشین‌حسابِ راه‌پرداخت (way2pay.ir/banking-fee-calculator) با تعرفهٔ ۱۴۰۵:
 // ۵ روش انتقال، پله‌های کارت‌به‌کارت، مقایسه، سقف‌های ۳ نوع دارنده،
 // تعرفه‌های ثابت، جدولِ جست‌وجوپذیرِ ۷۶ خدمت، تغییرات ۱۴۰۴→۱۴۰۵ و منابع.
@@ -429,6 +429,6 @@ export function initFeeCalc() {
   });
   el("feeSvcSearch").addEventListener("input", (e) => { svcQuery = e.target.value.trim(); renderServices(); });
 
-  document.addEventListener("calendi:lang", render);
+  document.addEventListener("anytool:lang", render);
   render();
 }

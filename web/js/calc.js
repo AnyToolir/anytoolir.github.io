@@ -1,4 +1,4 @@
-// ═══ کلندی — ماشین حساب v0.7 ═══
+// ═══ AnyTool — ماشین حساب v0.7 ═══
 // سه حالت: ساده، مهندسی و نمودارِ مهندسی — دو‌زبانه (fa/en).
 // پارسر عبارت (shunting-yard): توابع، ثابت‌ها، فاکتوریل، درصد (پسوند ÷۱۰۰)،
 // توان، ضربِ ضمنی (2x، 2sin(x)‎)، unary منفی، پرانتز.
@@ -249,9 +249,9 @@ export function initCalc() {
   let sciPage = 0;         // v0.9: صفحهٔ دومِ کی‌پدِ مهندسی (توابعِ پیشرفته)
   // حافظهٔ M: MC / MR / M+ / M- / MS
   let mem = 0;
-  try { mem = parseFloat(localStorage.getItem("calendi.calcMem") || "0") || 0; } catch {}
-  const saveMem = () => { try { localStorage.setItem("calendi.calcMem", String(mem)); } catch {} };
-  const HKEY = "calendi.calcHistory";
+  try { mem = parseFloat(localStorage.getItem("anytool.calcMem") || "0") || 0; } catch {}
+  const saveMem = () => { try { localStorage.setItem("anytool.calcMem", String(mem)); } catch {} };
+  const HKEY = "anytool.calcHistory";
   let history = [];
   try { history = JSON.parse(localStorage.getItem(HKEY) || "[]"); } catch {}
   const el = (id) => document.getElementById(id);
@@ -606,5 +606,5 @@ export function initCalc() {
 
   render();
   root.tabIndex = 0;
-  document.addEventListener("calendi:lang", () => render());
+  document.addEventListener("anytool:lang", () => render());
 }

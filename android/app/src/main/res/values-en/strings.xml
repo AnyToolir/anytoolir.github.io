@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Calendi</string>
+    <string name="app_name">AnyTool</string>
     <string name="tab_calendar">Calendar</string>
     <string name="tab_convert">Converter</string>
     <string name="tab_prayer">Prayer Times</string>

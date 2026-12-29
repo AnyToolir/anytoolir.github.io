@@ -1,8 +1,8 @@
 <div dir="rtl">
 
-# اپ اندروید کلندی (Kotlin + Rust)
+# اپ اندروید AnyTool (Kotlin + Rust)
 
-اپ رسمی کلندی برای اندروید با **Jetpack Compose** نوشته شده و تمام محاسبات را از
+اپ رسمی AnyTool برای اندروید با **Jetpack Compose** نوشته شده و تمام محاسبات را از
 هستهٔ **Rust** (از طریق JNI) می‌گیرد. برای انتشار در **کافه‌بازار** طراحی شده است.
 
 ## ساخت محلی
@@ -19,7 +19,7 @@ cargo install cargo-ndk
 # ۲) ساخت هستهٔ Rust برای اندروید
 cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 \
     -o android/app/src/main/jniLibs \
-    build --release -p calendi-jni
+    build --release -p anytool-jni
 
 # ۳) ساخت APK
 cd android
@@ -38,14 +38,14 @@ cd android
 ۱. یک keystore بسازید و **پشتیبانش را امن نگه دارید**:
 
 ```bash
-keytool -genkey -v -keystore calendi-release.keystore -alias calendi \
+keytool -genkey -v -keystore anytool-release.keystore -alias anytool \
         -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 ۲. امضا با apksigner (خودکار در پروژه، بدون کامیت کردن keystore):
 
 ```bash
-apksigner sign --ks calendi-release.keystore --out calendi-release.apk \
+apksigner sign --ks anytool-release.keystore --out anytool-release.apk \
     app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
@@ -56,7 +56,7 @@ Secrets ریپو ذخیره کنید (`KEYSTORE_BASE64`، `KEYSTORE_PASSWORD`، 
 ## انتشار در کافه‌بازار
 
 ۱. حساب توسعه‌دهندهٔ [پنل توسعه‌دهندگان کافه‌بازار](https://pips.cafebazaar.ir) را بسازید.
-۲. برنامهٔ جدید ثبت کنید: نام «کلندی»، دسته: ابزارها/سبک زندگی.
+۲. برنامهٔ جدید ثبت کنید: نام «AnyTool»، دسته: ابزارها/سبک زندگی.
 ۳. فایل **APK امضاشده** را بارگذاری کنید (نسخه‌های بعدی باید versionCode بالاتر داشته باشند —
 `android/app/build.gradle.kts` → `versionCode`).
 ۴. توضیحات، آیکون (در `brand/logo-640.png`) و اسکرین‌شات‌ها را اضافه کنید.
@@ -69,7 +69,7 @@ Secrets ریپو ذخیره کنید (`KEYSTORE_BASE64`، `KEYSTORE_PASSWORD`، 
 
 ```
 android/
-├── app/src/main/java/ir/calendi/app/
+├── app/src/main/java/ir/anytool/app/
 │   ├── MainActivity.kt        # نقطهٔ ورود
 │   ├── AppSettings.kt         # تنظیمات پایدار
 │   ├── core/Native.kt         # پل JNI به Rust

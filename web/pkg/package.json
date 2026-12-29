@@ -1,16 +1,16 @@
 {
-  "name": "calendi-wasm",
+  "name": "anytool-wasm",
   "type": "module",
-  "description": "لایهٔ WASM تقویم کلندی برای وب",
+  "description": "لایهٔ WASM تقویم AnyTool برای وب",
   "version": "0.1.0",
   "license": "MIT",
   "files": [
-    "calendi_wasm_bg.wasm",
-    "calendi_wasm.js",
-    "calendi_wasm.d.ts"
+    "anytool_wasm_bg.wasm",
+    "anytool_wasm.js",
+    "anytool_wasm.d.ts"
   ],
-  "main": "calendi_wasm.js",
-  "types": "calendi_wasm.d.ts",
+  "main": "anytool_wasm.js",
+  "types": "anytool_wasm.d.ts",
   "sideEffects": [
     "./snippets/*"
   ]

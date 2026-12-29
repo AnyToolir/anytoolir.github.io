@@ -1,4 +1,4 @@
-# robots.txt — کلندی v0.7.4
+# robots.txt — AnyTool v1.0.0
 # خزنده‌های کلاسیک
 User-agent: *
 Allow: /
@@ -35,4 +35,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://calendiapp.github.io/calendi/sitemap.xml
+Sitemap: https://anytoolir.github.io/AnyTool/sitemap.xml

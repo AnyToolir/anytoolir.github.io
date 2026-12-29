@@ -1,11 +1,11 @@
-// ═══ کلندی — شخصی‌سازی v0.7 ═══
+// ═══ AnyTool — شخصی‌سازی v0.7 ═══
 // پنلِ کاملِ سفارشی‌سازی: زبان/ارقام، تم، رنگِ لهجه، اندازهٔ متن،
 // گردیِ گوشه‌ها، پس‌زمینه، تقویمِ اصلی، تنظیمِ قمری، قراردادِ اوقات، شهر.
 // همه‌چیز زنده اعمال و در localStorage ذخیره می‌شود.
 
 import { L, getLang, setDigitsMode, D } from "./i18n.js";
 
-const PKEY = "calendi.prefs";
+const PKEY = "anytool.prefs";
 
 const ACCENTS = [
   { k: "saffron",   fa: "زعفران و فیروزه", vars: { "--primary": "#e2b04a", "--accent": "#4fb8a8", "--primary-ink": "#241a04" } },
@@ -220,7 +220,7 @@ export function initPersonalize(h) {
   load();
   applyVisualPrefs();
   setDigitsMode(prefs.digits);
-  document.addEventListener("calendi:lang", render);
+  document.addEventListener("anytool:lang", render);
   render();
   // اگر حالتِ ارقامِ ذخیره‌شده «خودکار» نیست، رندرِ اولیه را با آن تازه کن
   if (prefs.digits !== "auto" && typeof hooks.refresh === "function") hooks.refresh();

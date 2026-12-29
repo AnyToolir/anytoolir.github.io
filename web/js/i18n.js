@@ -1,4 +1,4 @@
-// ═══ کلندی — سامانهٔ دو زبانه (fa/en) v0.7 ═══
+// ═══ AnyTool — سامانهٔ دو زبانه (fa/en) v0.7 ═══
 // زبانِ جاریِ برنامه را همهٔ ماژول‌ها می‌توانند بخوانند؛
 // ارقام بر اساس زبان (یا انتخابِ کاربر از «شخصی‌سازی») قالب‌بندی می‌شوند:
 //   فارسی → ۰۱۲۳۴۵۶۷۸۹   ·   انگلیسی → 0123456789
@@ -9,7 +9,7 @@ let digitsMode = "auto"; // auto | fa | en
 /** تنظیم زبانِ جاری + رویدادِ تغییر زبان برای ماژول‌ها */
 export function setLang(lang) {
   currentLang = lang === "en" ? "en" : "fa";
-  try { document.dispatchEvent(new CustomEvent("calendi:lang", { detail: { lang: currentLang } })); } catch {}
+  try { document.dispatchEvent(new CustomEvent("anytool:lang", { detail: { lang: currentLang } })); } catch {}
 }
 export function getLang() {
   return currentLang;
@@ -68,7 +68,7 @@ export function num(lang, n) {
 
 export const STRINGS = {
   fa: {
-    brandTag: "تقویم فارسی",
+    brandTag: "هر ابزار، یک‌جا",
     tabCalendar: "تقویم",
     tabConvert: "تبدیل تاریخ",
     tabTimezone: "تبدیل ساعت",
@@ -306,7 +306,7 @@ export const STRINGS = {
     notesDateClear: "حذف تاریخ",
 
     /* ─── شخصی‌سازی ─── */
-    prTitle: "🎨 شخصی‌سازیِ کلندی",
+    prTitle: "🎨 شخصی‌سازیِ AnyTool",
     prSub: "پلتفرم را برای خودتان تنظیم کنید، همهٔ تنظیم‌ها در همین دستگاه ذخیره می‌شوند.",
     prLang: "زبان و ارقام",
     prLangLang: "زبانِ رابط",
@@ -345,7 +345,7 @@ export const STRINGS = {
     prPreviewText: "متنِ نمونه با رنگ و اندازهٔ انتخابی شما",
 
     /* ─── بازی‌ها (مشترک) ─── */
-    gGamesTitle: "بازی‌های کلندی",
+    gGamesTitle: "بازی‌های AnyTool",
     gPlay: "شروع بازی",
     gChessName: "♟️ شطرنج",
     gChessDesc: "شما سپید، کامپیوتر سیاه، مات کنید تا برنده شوید.",
@@ -565,7 +565,7 @@ export const STRINGS = {
     litAnotherPoem: "یک شعر دیگر",
   },
   en: {
-    brandTag: "Persian Calendar",
+    brandTag: "Every tool, one place",
     tabCalendar: "Calendar",
     tabConvert: "Date Converter",
     tabTimezone: "Time Converter",
@@ -804,7 +804,7 @@ export const STRINGS = {
     notesDateClear: "Clear date",
 
     /* Personalize */
-    prTitle: "🎨 Personalize Calendi",
+    prTitle: "🎨 Personalize AnyTool",
     prSub: "Tune the platform to your taste, every choice is saved on this device.",
     prLang: "Language & Digits",
     prLangLang: "Interface language",
@@ -843,7 +843,7 @@ export const STRINGS = {
     prPreviewText: "Sample text with your chosen color and size",
 
     /* Games (shared) */
-    gGamesTitle: "Calendi Games",
+    gGamesTitle: "AnyTool Games",
     gPlay: "Play",
     gChessName: "♟️ Chess",
     gChessDesc: "You play white vs the computer, checkmate to win.",

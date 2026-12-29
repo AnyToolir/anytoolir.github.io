@@ -1,4 +1,4 @@
-// ═══ کلندی — یادداشت‌ها v0.8 (ویرایشگرِ حرفه‌ای) ═══
+// ═══ AnyTool — یادداشت‌ها v0.8 (ویرایشگرِ حرفه‌ای) ═══
 // اپِ کاملِ یادداشت‌برداری: عنوان/متن، برچسبِ رنگی، سنجاق، برچسب‌های موضوعی،
 // تاریخِ شمسیِ مرتبط (با اعتبارسنجی و پیش‌نمایشِ روزِ هفته/مناسبت)،
 // تاریخِ ایجاد/ویرایش، شمارشِ واژه و نویسه، جست‌وجو، خروجی/بازیابیِ JSON.
@@ -6,7 +6,7 @@
 
 import { L, getLang, D, enDigits } from "./i18n.js";
 
-const HKEY = "calendi.notesV2";
+const HKEY = "anytool.notesV2";
 const COLORS = [
   { k: "gold", fa: "زعفرانی" },
   { k: "teal", fa: "فیروزه‌ای" },
@@ -24,9 +24,9 @@ let todayJdn = null;
 
 function load() {
   try { notes = JSON.parse(localStorage.getItem(HKEY) || "[]"); } catch { notes = []; }
-  // مهاجرت از یادداشت‌های تقویمِ قدیمی (کلیدِ calendi.notes)
+  // مهاجرت از یادداشت‌های تقویمِ قدیمی (کلیدِ anytool.notes)
   try {
-    const old = JSON.parse(localStorage.getItem("calendi.notes") || "{}");
+    const old = JSON.parse(localStorage.getItem("anytool.notes") || "{}");
     let migrated = false;
     for (const [jdn, arr] of Object.entries(old)) {
       for (const n of arr || []) {
@@ -141,7 +141,7 @@ export function initNotes({ api, todayJdn: tj }) {
       if (confirm(L("notesDeleteConfirm"))) {
         notes = notes.filter((n) => n.id !== del.dataset.del);
         persist(); render();
-        try { document.dispatchEvent(new CustomEvent("calendi:notes")); } catch {}
+        try { document.dispatchEvent(new CustomEvent("anytool:notes")); } catch {}
       }
       return;
     }
@@ -149,7 +149,7 @@ export function initNotes({ api, todayJdn: tj }) {
     if (pin) {
       const n = notes.find((x) => x.id === pin.dataset.pin);
       if (n) { n.pinned = !n.pinned; n.updatedMs = Date.now(); persist(); render();
-        try { document.dispatchEvent(new CustomEvent("calendi:notes")); } catch {} }
+        try { document.dispatchEvent(new CustomEvent("anytool:notes")); } catch {} }
       return;
     }
     const card = e.target.closest("[data-note]");
@@ -158,10 +158,10 @@ export function initNotes({ api, todayJdn: tj }) {
 
   // خروجی / بازیابی
   document.getElementById("notesExport").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify({ app: "calendi", version: 2, exportedAt: Date.now(), notes }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ app: "anytool", version: 2, exportedAt: Date.now(), notes }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `calendi-notes-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `anytool-notes-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   });
@@ -193,7 +193,7 @@ export function initNotes({ api, todayJdn: tj }) {
     } catch { toast(L("notesImportBad")); }
   });
 
-  document.addEventListener("calendi:lang", render);
+  document.addEventListener("anytool:lang", render);
   render();
 }
 
@@ -304,7 +304,7 @@ function saveEditor() {
   document.getElementById("noteDlg").close();
   render();
   // تقویم را هم از نو رندر کن تا نقطه‌های روزهای دارای یادداشت به‌روز شوند
-  try { document.dispatchEvent(new CustomEvent("calendi:notes")); } catch {}
+  try { document.dispatchEvent(new CustomEvent("anytool:notes")); } catch {}
 }
 
 function updateCount() {

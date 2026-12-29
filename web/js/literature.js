@@ -1,4 +1,4 @@
-// ═══ کلندی — بخش ادبیات v0.5 ═══
+// ═══ AnyTool — بخش ادبیات v0.5 ═══
 // از هر پنج شاعر بزرگ یک نمونه: فردوسی (شاهنامه)، حافظ، خیام، سعدی، شهریار.
 // متون اصیل از گنجور؛ نمونهٔ پیش‌فرض هر روز بر پایهٔ JDN می‌چرخد و «نمونهٔ دیگر» تصادفی می‌چرخاند.
 
@@ -13,7 +13,7 @@ const state = {
   picks: {},
 };
 
-const LS_KEY = "calendi.litPicks";
+const LS_KEY = "anytool.litPicks";
 
 const POETS = [
   { key: "ferdowsi", fa: "فردوسی", en: "Ferdowsi", book: "شاهنامه", kind: "story", icon: "📿", seed: 3 },

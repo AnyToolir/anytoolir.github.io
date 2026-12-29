@@ -1,4 +1,4 @@
-// ریشهٔ پروژهٔ اندروید کلندی
+// ریشهٔ پروژهٔ اندروید AnyTool
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.android) apply false

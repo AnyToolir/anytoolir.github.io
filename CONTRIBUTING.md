@@ -6,7 +6,7 @@
 
 ## اصلاح مناسبت‌ها (رایج‌ترین مشارکت)
 
-همهٔ مناسبت‌ها در [`crates/calendi-core/src/events.rs`](crates/calendi-core/src/events.rs)
+همهٔ مناسبت‌ها در [`crates/anytool-core/src/events.rs`](crates/anytool-core/src/events.rs)
 به‌صورت آرایهٔ ثابت تعریف شده‌اند. یک مناسبت جدید:
 
 ```rust

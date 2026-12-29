@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Calendi"
+rootProject.name = "AnyTool"
 include(":app")

@@ -1,4 +1,4 @@
-// ═══ کلندی — آب‌و‌هوای زندهٔ ایران v0.7 ═══
+// ═══ AnyTool — آب‌و‌هوای زندهٔ ایران v0.7 ═══
 // داده‌ها از Open-Meteo (بدون کلید، رایگان): وضعیتِ کنونی + ۲۴ ساعت + ۷ روز.
 // به‌روزرسانیِ خودکار هر ۱۰ دقیقه؛ حافظهٔ نهان برای حالتِ آفلاین.
 
@@ -99,10 +99,10 @@ let timer = null;
 let expanded = false;
 
 function store(key, fallback) {
-  try { const v = localStorage.getItem(`calendi.${key}`); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
+  try { const v = localStorage.getItem(`anytool.${key}`); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
 }
 function save(key, value) {
-  try { localStorage.setItem(`calendi.${key}`, JSON.stringify(value)); } catch {}
+  try { localStorage.setItem(`anytool.${key}`, JSON.stringify(value)); } catch {}
 }
 
 export function initWeather({ cities, api }) {
@@ -113,7 +113,7 @@ export function initWeather({ cities, api }) {
   expanded = store("wxExpanded", false);
 
   bindEvents();
-  document.addEventListener("calendi:lang", updateWeatherLang);
+  document.addEventListener("anytool:lang", updateWeatherLang);
   renderChrome();
   load();
   timer = setInterval(load, REFRESH_MS);

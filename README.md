@@ -1,21 +1,21 @@
 <div dir="rtl" align="center">
 
-<img src=".github/assets/banner.png" width="720" alt="کلندی — تقویم فارسی دقیق"/>
+<img src=".github/assets/banner.png" width="720" alt="AnyTool — جعبه‌ابزار آنلاین فارسی"/>
 
-# 🗓 کلندی — تقویمِ فارسیِ دقیق
+# 🧰 AnyTool — جعبه‌ابزارِ آنلاینِ فارسی
 
-**یک هستهٔ تقویم در Rust، دو رابط: وب (PWA) و اندروید (Kotlin)**
+**یک هستهٔ Rust، دو رابط: وب (PWA) و اندروید (Kotlin) — هر ابزار، یک‌جا**
 
-هجری شمسی · میلادی · هجری قمری · اوقات شرعی · قبله‌نما · ماشین حسابِ مهندسی · کارمزدِ کارت به کارت · آب‌و‌هوای زنده · یادداشت · شخصی‌سازی · ادبیات · ۷ بازیِ ایرانی
+تقویمِ سه‌گانه · اوقات شرعی · قبله‌نما · تبدیل تاریخ، واحد و ساعت · ماشین‌حسابِ مهندسی · کارمزدِ کارت به کارت · آب‌وهوای زنده · یادداشت · شخصی‌سازی · ادبیات · ۷ بازیِ ایرانی
 
-[![Release](https://img.shields.io/github/v/tag/CalendiAPP/calendi?label=%D9%86%D8%B3%D8%AE%D9%87&color=e2b04a)](https://github.com/CalendiAPP/calendi/releases)
-[![CI](https://github.com/CalendiAPP/calendi/actions/workflows/ci.yml/badge.svg)](https://github.com/CalendiAPP/calendi/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/website?url=https%3A%2F%2Fcalendiapp.github.io%2Fcalendi%2F&label=%D8%B3%D8%A7%DB%8C%D8%AA&color=4fb8a8)](https://calendiapp.github.io/calendi/)
+[![Release](https://img.shields.io/github/v/tag/AnyToolir/AnyTool?label=%D9%86%D8%B3%D8%AE%D9%87&color=e2b04a)](https://github.com/AnyToolir/AnyTool/releases)
+[![CI](https://github.com/AnyToolir/AnyTool/actions/workflows/ci.yml/badge.svg)](https://github.com/AnyToolir/AnyTool/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/website?url=https%3A%2F%2Fanytoolir.github.io%2FAnyTool%2F&label=%D8%B3%D8%A7%DB%8C%D8%AA&color=4fb8a8)](https://anytoolir.github.io/AnyTool/)
 [![License](https://img.shields.io/badge/%D9%85%D8%AC%D9%88%D8%B2-MIT-4fb8a8)](LICENSE)
 [![Platform](https://img.shields.io/badge/%D8%B3%DA%A9%D9%88-Web%20%7C%20Android-10131b)](#-نصب-و-اجرا)
 
-**🌐 سایت:** [calendiapp.github.io/calendi](https://calendiapp.github.io/calendi/) — نصب‌شدنی به‌عنوان PWA و کامل آفلاین
-**📱 اندروید:** [آخرین APK از Releases](https://github.com/CalendiAPP/calendi/releases/latest)
+**🌐 سایت:** [anytoolir.github.io/AnyTool](https://anytoolir.github.io/AnyTool/) — نصب‌شدنی به‌عنوان PWA و کامل آفلاین
+**📱 اندروید:** [آخرین APK از Releases](https://github.com/AnyToolir/AnyTool/releases/latest)
 
 </div>
 
@@ -23,11 +23,11 @@
 
 <div dir="rtl">
 
-## 📖 دربارهٔ کلندی
+## 📖 دربارهٔ AnyTool
 
-کلندی یک تقویم فارسیِ مدرن است که **محاسباتش را در یک هستهٔ مشترکِ Rust** انجام می‌دهد: همان الگوریتم دقیق برای تبدیل تاریخ‌ها، اوقات شرعی و قبله، هم در مرورگر (به‌واسطهٔ WebAssembly) و هم در اپ اندروید (به‌واسطهٔ JNI). یعنی وب و اندروید همیشه یک جواب می‌دهند — از تبدیل دقیق جلالی تا ساعتِ طلوع و اوقات شرعیِ هر نقطه از ایران.
+AnyTool یک جعبه‌ابزارِ آنلاینِ فارسی است که **محاسباتش را در یک هستهٔ مشترکِ Rust** انجام می‌دهد: همان الگوریتم دقیق برای تبدیل تاریخ‌ها، اوقات شرعی و قبله، هم در مرورگر (به‌واسطهٔ WebAssembly) و هم در اپ اندروید (به‌واسطهٔ JNI). یعنی وب و اندروید همیشه یک جواب می‌دهند — از تبدیل دقیق جلالی تا ساعتِ طلوع و اوقات شرعیِ هر نقطه از ایران.
 
-نام «کلندی» از تلفیق «کلندر» و «دی» می‌آید؛ برندش لوگویی است که بخشی از یک صفحهٔ تقویم را بزرگ‌نمایی می‌کند — سربرگ طلایی، حلقه‌های کلاسور و خانهٔ امروز.
+نام «AnyTool» از «any tool» می‌آید: هر ابزاری که لازم داری، همان‌جا. نشانش Aیی هندسی است با میلهٔ لغزان و نقطهٔ مسی — استعارهٔ ابزارِ تنظیم‌پذیری که کار راه می‌اندازد.
 
 ## ✨ امکانات
 
@@ -64,7 +64,7 @@
 | ![ماشین حساب](.github/assets/v6_calc-fa.png) | ![نمودار](.github/assets/v6_graph-fa.png) |
 | کارمزدِ کارت به کارت | تعرفهٔ ۱۴۰۵ |
 |:---:|:---:|
-| ![کارت به کارت](.github/assets/v6_fee-fa.png) | [نمایش در سایت](https://calendiapp.github.io/calendi/) |
+| ![کارت به کارت](.github/assets/v6_fee-fa.png) | [نمایش در سایت](https://anytoolir.github.io/AnyTool/) |
 
 </div>
 
@@ -94,22 +94,22 @@
 
 ```
 ┌─────────────────────────────┐
-│        calendi-core         │  ← الگوریتم‌های تقویم/شرعی/قبله (Rust خالص، بدون وابستگی)
+│        anytool-core         │  ← الگوریتم‌های تقویم/شرعی/قبله (Rust خالص، بدون وابستگی)
 │  جلالی · قمری · میلادی      │
 └──────────┬──────────────────┘
            │
    ┌───────┴────────┐
    ▼                ▼
 ┌──────────────┐  ┌──────────────────┐
-│ calendi-wasm │  │  calendi-jni     │
+│ anytool-wasm │  │  anytool-jni     │
 │ → وب (PWA)   │  │  → اندروید (JNI) │
 └──────────────┘  └──────────────────┘
 ```
 
-- **`crates/calendi-core`** — هستهٔ خالص: تبدیل تاریخ دقیق، اوقات شرعی، قبله، مناسبت‌ها
-- **`crates/calendi-wasm`** — پوشش WebAssembly برای وب؛ خروجی در `web/pkg/`
-- **`crates/calendi-jni`** — پوشش JNI برای اندروید
-- **`web/`** — PWA تک‌صفحه‌ای با CSS خالص و ماژول‌های ES؛ بدون هیچ فریم‌ورک؛ سرویس‌ورکر با کش `calendi-v15` (به‌علاوهٔ `robots.txt`، `sitemap.xml` و `llms.txt`)
+- **`crates/anytool-core`** — هستهٔ خالص: تبدیل تاریخ دقیق، اوقات شرعی، قبله، مناسبت‌ها
+- **`crates/anytool-wasm`** — پوشش WebAssembly برای وب؛ خروجی در `web/pkg/`
+- **`crates/anytool-jni`** — پوشش JNI برای اندروید
+- **`web/`** — PWA تک‌صفحه‌ای با CSS خالص و ماژول‌های ES؛ بدون هیچ فریم‌ورک؛ سرویس‌ورکر با کش `anytool-v16` (به‌علاوهٔ `robots.txt`، `sitemap.xml` و `llms.txt`)
 - **`android/`** — Jetpack Compose (Material 3) با فونت‌های باندل‌شده
 
 ## 🚀 نصب و اجرا
@@ -118,7 +118,7 @@
 
 ```bash
 # پیش‌نیاز: Rust + wasm-pack
-cd crates/calendi-wasm && wasm-pack build --target web --out-dir ../../web/pkg
+cd crates/anytool-wasm && wasm-pack build --target web --out-dir ../../web/pkg
 # سروِ محلی
 cd web && python3 -m http.server 8899
 ```
@@ -130,13 +130,15 @@ cd android && ./gradlew assembleDebug
 # خروجی: android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-یا مستقیم [APK آماده](https://github.com/CalendiAPP/calendi/releases/latest) (اندروید ۸ به بالا، همهٔ معماری‌ها).
+یا مستقیم [APK آماده](https://github.com/AnyToolir/AnyTool/releases/latest) (اندروید ۸ به بالا، همهٔ معماری‌ها).
 
 ### PWA روی موبایل
 
 سایت را در کروم/سافاری باز کنید → «افزودن به صفحهٔ اصلی» → اپ با آیکون و تمام‌صفحه نصب می‌شود و کاملاً آفلاین کار می‌کند.
 
 ## 🗺 نقشهٔ راه
+
+- [x] v1.0.0 — **ری‌برند به AnyTool**: نام و لوگوی جدید (A با میلهٔ لغزان و نقطهٔ مسی)، دامنهٔ anytool.ir، سازمانِ GitHub AnyToolir، پکیجِ اندروید `ir.anytool.app` و کرت‌های `anytool-core/wasm/jni`
 
 - [x] v0.1 — هستهٔ Rust، سه تقویم، شرعی و قبله
 - [x] v0.2 — شاهنامه و حافظ، تم تیره/روشن، PWA آفلاین
@@ -151,25 +153,20 @@ cd android && ./gradlew assembleDebug
 - [x] v0.8.0 — گرافیکِ نو (تمِ روشنِ مینیمال، تب‌های pill، سایه‌های نرم)؛ تبِ «تبدیل ساعت» با ۳۴ منطقهٔ زمانی و DST؛ تمامِ شخصی‌سازی داخلِ تنظیماتِ هدر
 - [x] v0.7.5 — جداکنندهٔ ۳رقمیِ زنده در مبلغِ کارت به کارت؛ حذفِ زیرنویسِ کارمزد؛ منوی کشوییِ دسته‌ها در تبدیل واحد + فونتِ شبنم؛ ۳ شهرِ پیش‌فرضِ اوقات شرعی (تهران، مشهد، تبریز)؛ مهره‌های منچ دقیقاً داخلِ دایره‌ها؛ مهرهٔ مار و پله وسطِ کادر
 - [x] v0.7.4 — **ادبیاتِ کامل** (۱۱ شاعر + متنِ اصیلِ گنجور + داستان‌های کاملِ شاهنامه + کارت‌های تمام‌عرض)، **SEO/GEO** کامل، فونتِ یکپارچهٔ شبنم، اصلاحِ فاصلهٔ دستِ دومینو، قاعدهٔ «خروج در خانهٔ پیش از شروع» در منچ
-- [x] v0.9.1 — جایگزینیِ همهٔ خط‌کش‌ها (—) با ویرگولِ فارسی «،» در متن‌های فارسی و کامای انگلیسی «,» در متن‌های انگلیسی (i18n، HTML، زمان/ادبیات/آب‌وهوا/کارمزد/بازی‌ها/نکته‌ها/تفسیرها)؛ placeholderهای منفرد «—» (خانه‌های خالی) دست‌نخورده ماندند
-- [x] v0.9.0 — زبانِ انگلیسی ← تقویمِ اصلی میلادی (فارسی ← شمسی؛ انتخابِ دستی محفوظ)؛ ماشین‌حسابِ مهندسیِ کامل (۲ صفحهٔ ۵۶ دکمه‌ای، DEG/RAD/GRAD، حافظهٔ M، ۴۰+ تابع)؛ حذفِ زیرنویسِ تبدیل ساعت
-- [x] v0.8.0 — گرافیکِ نو (تمِ روشنِ مینیمال، تب‌های pill، سایه‌های نرم)؛ تبِ «تبدیل ساعت» با ۳۴ منطقهٔ زمانی و DST؛ تمامِ شخصی‌سازی داخلِ تنظیماتِ هدر
-- [x] v0.7.5 — جداکنندهٔ ۳رقمیِ زنده در مبلغِ کارت به کارت؛ حذفِ زیرنویسِ کارمزد؛ منوی کشوییِ دسته‌ها در تبدیل واحد + فونتِ شبنم؛ ۳ شهرِ پیش‌فرضِ اوقات شرعی (تهران، مشهد، تبریز)؛ مهره‌های منچ دقیقاً داخلِ دایره‌ها؛ مهرهٔ مار و پله وسطِ کادر
-- [x] v0.7.4 — ادبیاتِ کاملِ ۱۱ شاعر + متنِ اصیلِ گنجور + داستان‌های شاهنامه؛ SEO/GEO کامل؛ فونتِ یکپارچهٔ شبنم؛ فاصلهٔ دستِ دومینو؛ «خروج در خانهٔ پیش از شروع» در منچ
 - [x] v0.7.3 — فرمتِ درستِ تاریخِ هجری («۱۳ رجب ۱۴۴۸»)، انتخابگرِ ماه/سال برای پرشِ دستی، نکتهٔ کارآفرینیِ روز (۶۰ نکتهٔ دوزبانه) در پنلِ روز
 - [x] v0.7.2 — **تبدیل واحدِ کامل** (۲۲ دسته) کنارِ کارت به کارت؛ ادبیاتِ افقی: هر شاعر یک ردیفِ تمام‌عرض با شعرِ کاملِ خوانا؛ رفعِ نمایشِ ناخواستهٔ ویرایشگرِ یادداشت زیرِ فوتر؛ برند: «تقویم فارسی»
 - [ ] v0.8 — بازی‌ها در اندروید، اعلان اوقات شرعی، ویجت صفحهٔ اصلی
 
 ## 🤝 مشارکت
 
-PRها خوش‌آمدند! برای تغییرِ بزرگ‌تر اول یک Issue باز کنید. مناسبت‌ها در `crates/calendi-core/src/` و دادهٔ ادبیات در `web/js/literature-data.js` و `android/app/src/main/assets/literature.json` است.
+PRها خوش‌آمدند! برای تغییرِ بزرگ‌تر اول یک Issue باز کنید. مناسبت‌ها در `crates/anytool-core/src/` و دادهٔ ادبیات در `web/js/literature-data.js` و `android/app/src/main/assets/literature.json` است.
 
 ## 🙏 منبع و سپاس
 
 - **متون ادبی**: [گنجور](https://ganjoor.net) — شاهنامه (بخش‌های داستانی)، حافظ (غزلیات ۱–۴۰)، خیام (رباعیات)، سعدی (غزلیات)، شهریار (گزیدهٔ غزلیات)
 - **قلم‌ها**: [شبنم](https://github.com/rastikerdar/shabnam-font)، [لاله‌زار](https://fonts.google.com/specimen/Lalezar)، [گلزار](https://fonts.google.com/specimen/Gulzar) — همگی SIL OFL
 - **شطرنج**: [chess.js](https://github.com/jhlywa/chess.js) — BSD-2-Clause
-- تصاویر مینیاتوری و فصلی با هوش مصنوعی تولید و برای کلندی ساخته شده‌اند
+- تصاویر مینیاتوری و فصلی با هوش مصنوعی تولید و برای AnyTool ساخته شده‌اند
 
 ## 📄 مجوز
 
@@ -181,7 +178,7 @@ PRها خوش‌آمدند! برای تغییرِ بزرگ‌تر اول یک Is
 
 **ساخته شده با ❤ برای ایران توسط [امیر متفکر](https://amirmotefaker.ir)**
 
-[گیت‌هاب](https://github.com/CalendiAPP/calendi) · [سایت](https://calendiapp.github.io/calendi/) · [دانلود APK](https://github.com/CalendiAPP/calendi/releases/latest)
+[گیت‌هاب](https://github.com/AnyToolir/AnyTool) · [سایت](https://anytoolir.github.io/AnyTool/) · [دانلود APK](https://github.com/AnyToolir/AnyTool/releases/latest)
 
 </div>
 

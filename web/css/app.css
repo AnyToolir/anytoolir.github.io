@@ -1,4 +1,4 @@
-/* ═══════════ کلندی — سامانهٔ طراحی v0.3 ═══════════
+/* ═══════════ AnyTool — سامانهٔ طراحی v0.3 ═══════════
    پالت: زعفران + فیروزه‌ای + لاجوردِ گرم (سبک «کاشی و زعفران»)
    قلم: شبنم (متن) + لاله‌زار (عنوان‌ها) + گلزار (ابیات — نستعلیق)
    پشتیبانی کامل RTL/LTR با ویژگی‌های منطقی CSS */
@@ -55,7 +55,7 @@
 }
 
 html[data-theme="light"] {
-  /* v0.8: سفیدِ مینیمال با ته‌رنگِ گرم — الهام از keyeh، با هویتِ زعفرانیِ کلندی */
+  /* v0.8: سفیدِ مینیمال با ته‌رنگِ گرم — الهام از keyeh، با هویتِ زعفرانیِ AnyTool */
   --bg: #faf9f7;
   --surface: #ffffff;
   --surface-2: #f4f2ef;
@@ -109,13 +109,8 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { width: 46px; height: 46px; flex: none; }
-.lg-rings rect { fill: none; stroke: var(--accent); stroke-width: 1.7; }
-.lg-band { fill: var(--primary); }
-.lg-pin { fill: var(--primary-ink); opacity: .8; }
-.lg-cell { fill: var(--surface-2); stroke: var(--line); stroke-width: .8; }
-.lg-cell-teal { fill: var(--accent); opacity: .35; }
-.lg-cell-on { fill: var(--primary); stroke: none; }
-.lg-num line { stroke: var(--primary-ink); stroke-width: 1.7; stroke-linecap: round; }
+.at-strokes { stroke: var(--accent); stroke-width: 4.6; stroke-linecap: round; fill: none; }
+.at-dot { fill: var(--primary); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text strong {
   font-family: var(--font-display);
@@ -1655,7 +1650,7 @@ dialog.settings form { display: grid; gap: 12px; }
 .fee-warn { color: var(--friday); }
 
 /* ═══════════════════════════════════════════════════════════
-   کلندی v0.7 — استایل‌های جدید
+   AnyTool v0.7 — استایل‌های جدید
    ۱) بازی‌ها v0.7: تخته نرد حرفه‌ای، حکمِ کارت‌کامل، دومینوی عاجی،
       دوزِ ثابت، منچِ براق، مار و پلهٔ تمیز
    ۲) آب‌و‌هوا (Open-Meteo)
@@ -2770,12 +2765,12 @@ html[data-bg="dots"] body { background-image: radial-gradient(color-mix(in srgb,
 html[data-bg="stripes"] body { background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--primary) 4%, transparent) 0 14px, transparent 14px 34px); }
 
 /* ═══════════════════════════════════════════════════════════
-   کلندی v0.7.1 — استایل‌های این نسخه
+   AnyTool v0.7.1 — استایل‌های این نسخه
    لوگوی جاستیفای‌شده، زیرتب‌های اوقات/قبله، جست‌وجو در تقویم،
    شعرِ کامل با نستعلیق + تفسیر، ویرایشگرِ حرفه‌ایِ یادداشت
    ═══════════════════════════════════════════════════════════ */
 
-/* ─── لوگو: «تقویمِ فارسیِ» دقیقاً زیرِ «کلندی» و جاستیفای‌شده ─── */
+/* ─── لوگو: «تقویمِ فارسیِ» دقیقاً زیرِ «AnyTool» و جاستیفای‌شده ─── */
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -2935,7 +2930,7 @@ html[data-bg="stripes"] body { background-image: repeating-linear-gradient(45deg
 }
 
 /* ═══════════════════════════════════════════════════════════
-   کلندی v0.7.2 — استایل‌های این نسخه
+   AnyTool v0.7.2 — استایل‌های این نسخه
    رفعِ دیالوگِ نمایان زیرِ فوتر، ادبیاتِ افقی، تبدیل واحد
    ═══════════════════════════════════════════════════════════ */
 
@@ -3131,7 +3126,7 @@ dialog:not([open]) { display: none !important; }
 }
 .unit-note { font-size: .68rem; color: var(--muted); margin-top: 10px; }
 /* ═══════════════════════════════════════════════════════════
-   کلندی v0.7.3 — استایل‌های این نسخه
+   AnyTool v0.7.3 — استایل‌های این نسخه
    انتخابگرِ ماه/سال، نکتهٔ کارآفرینیِ روز، جایگذاریِ ستون‌ها
    ═══════════════════════════════════════════════════════════ */
 
@@ -3195,7 +3190,7 @@ dialog:not([open]) { display: none !important; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   کلندی v0.8 — تبدیل ساعت (منطقهٔ زمانی)
+   AnyTool v0.8 — تبدیل ساعت (منطقهٔ زمانی)
    ═══════════════════════════════════════════════════════════ */
 .tz-card { display: flex; flex-direction: column; gap: 12px; }
 .tz-grid {
