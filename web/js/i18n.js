@@ -69,6 +69,7 @@ export function num(lang, n) {
 export const STRINGS = {
   fa: {
     brandTag: "هر ابزار، یک‌جا",
+    brandHome: "خانه — بازگشت به تقویم",
     tabCalendar: "تقویم",
     tabConvert: "تبدیل تاریخ",
     tabTimezone: "تبدیل ساعت",
@@ -566,6 +567,7 @@ export const STRINGS = {
   },
   en: {
     brandTag: "Every tool, one place",
+    brandHome: "Home — back to Calendar",
     tabCalendar: "Calendar",
     tabConvert: "Date Converter",
     tabTimezone: "Time Converter",

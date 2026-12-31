@@ -65,5 +65,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: artifacts/*.apk
-          body_path: .github/release-notes/v1.0.0.md
+          body_path: .github/release-notes/${{ github.ref_name }}.md
           generate_release_notes: true

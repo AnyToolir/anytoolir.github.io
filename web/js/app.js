@@ -225,6 +225,8 @@ function applyLang() {
   $("langLabel").textContent = state.lang === "fa" ? "EN" : "فا";
   $("brandTag").textContent = L("brandTag");
   document.querySelector(".brand-text strong").textContent = state.lang === "fa" ? "AnyTool" : "AnyTool";
+  $("brandHome").title = L("brandHome");
+  $("brandHome").setAttribute("aria-label", "AnyTool — " + L("brandHome"));
   // عنوان صفحه
   document.title = state.lang === "fa" ? "AnyTool | جعبه‌ابزار آنلاین فارسی، تقویم و ابزارهای روزمره" : "AnyTool | The Persian Online Toolbox — Calendar, Prayer Times & Everyday Tools";
   // زبانه‌ها و متن‌های ثابت
@@ -784,6 +786,14 @@ function bindEvents() {
   $("tabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".tab");
     if (btn) switchTab(btn.dataset.tab);
+  });
+
+  // لوگو = خانه: از هر جای سایت (حتی داخل بازی/یادداشت/تنظیمات) به تقویم برمی‌گردد
+  $("brandHome").addEventListener("click", () => {
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+    switchTab("calendar");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("brandHome").blur();
   });
 
   // ناوبری ماه
