@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AnyTool" />
   <meta property="og:title" content="AnyTool | جعبه‌ابزار آنلاین فارسی، تقویم و ابزارهای روزمره" />
-  <meta property="og:description" content="جعبه‌ابزارِ آنلاینِ فارسی: تقویمِ شمسی/میلادی/قمری، اوقات شرعی، قبله‌نما، تبدیل تاریخ و واحد و ساعت، ماشین‌حساب، کارمزد، آب‌وهوا، یادداشت، ادبیاتِ بزرگانِ شعر و بازی‌ها — کاملاً آفلاین." />
+  <meta property="og:description" content="جعبه‌ابزارِ آنلاینِ فارسی: تقویمِ شمسی/میلادی/قمری، اوقات شرعی، قبله‌نما، تبدیل تاریخ/واحد/ساعت/اعداد، محاسبهٔ سن، ماشین‌حساب، کارمزد، وام، حقوق، رمز عبور، QR، شمارشگر متن، آب‌وهوا، یادداشت، ادبیاتِ بزرگانِ شعر و بازی‌ها — کاملاً آفلاین." />
   <meta property="og:url" content="https://anytoolir.github.io/" />
   <meta property="og:locale" content="fa_IR" />
   <meta property="og:image" content="https://anytoolir.github.io/icons/icon-512.png" />
@@ -97,16 +97,15 @@
 
     <nav class="tabs" id="tabs">
       <button data-tab="calendar" class="tab active">تقویم</button>
-      <button data-tab="convert" class="tab">تبدیل تاریخ</button>
-      <button data-tab="timezone" class="tab">تبدیل ساعت</button>
+      <button data-tab="convert" class="tab">تبدیل‌ها</button>
       <button data-tab="calc" class="tab">ماشین حساب</button>
-      <button data-tab="fee" class="tab">کارت به کارت</button>
-      <button data-tab="unit" class="tab">تبدیل واحد</button>
+      <button data-tab="fee" class="tab">مالی</button>
       <button data-tab="prayer" class="tab">اوقات شرعی</button>
       <button data-tab="lit" class="tab">ادبیات</button>
       <button data-tab="games" class="tab">بازی‌ها</button>
       <button data-tab="weather" class="tab">آب‌و‌هوا</button>
       <button data-tab="notes" class="tab">یادداشت</button>
+      <button data-tab="tools" class="tab">ابزارها</button>
     </nav>
 
     <main class="main">
@@ -174,8 +173,17 @@
 
       </section>
 
-      <!-- ─── تبدیل ─── -->
+      <!-- ─── تبدیل‌ها (گروه: تاریخ · سن · ساعت · واحد · اعداد) ─── -->
       <section id="tab-convert" class="panel">
+        <div class="group-subtabs" id="convertSubtabs">
+          <button data-sub="convert" data-i18n="subConvert" class="group-subtab active">📅 تبدیل تاریخ</button>
+          <button data-sub="age" data-i18n="subAge" class="group-subtab">🎂 محاسبهٔ سن</button>
+          <button data-sub="timezone" data-i18n="tabTimezone" class="group-subtab">🕰️ تبدیل ساعت</button>
+          <button data-sub="unit" data-i18n="tabUnit" class="group-subtab">📐 تبدیل واحد</button>
+          <button data-sub="digits" data-i18n="subDigits" class="group-subtab">🔢 تبدیل اعداد</button>
+        </div>
+
+        <div id="sub-convert" class="group-sub active">
         <div class="card">
           <h2>تبدیل تاریخ</h2>
           <div class="conv-form">
@@ -204,10 +212,24 @@
           </div>
           <div id="diffResult" class="conv-result"></div>
         </div>
-      </section>
+        </div>
 
-      <!-- ─── تبدیل ساعت ─── -->
-      <section id="tab-timezone" class="panel">
+        <!-- ─── محاسبهٔ سن ─── -->
+        <div id="sub-age" class="group-sub">
+          <div class="card age-card">
+            <h2 id="ageTitle">🎂 محاسبهٔ سن</h2>
+            <p class="fee-sub" id="ageSub">تاریخ تولد را به شمسی وارد کنید؛ سنِ دقیق، روزِ تولد و تولدِ بعدی حساب می‌شود.</p>
+            <div class="diff-form">
+              <div class="field"><label id="ageBirthLbl">تاریخ تولد (شمسی)</label><input id="ageBirth" type="text" placeholder="۱۳۷۰/۰۶/۱۵" inputmode="numeric" autocomplete="off" /></div>
+              <div class="field"><label id="ageToLbl">تا تاریخ (خالی = امروز)</label><input id="ageTo" type="text" placeholder="۱۴۰۵/۱۰/۱۰" inputmode="numeric" autocomplete="off" /></div>
+              <button id="btnAge" class="primary-btn">محاسبه</button>
+            </div>
+            <div id="ageResult"></div>
+          </div>
+        </div>
+
+        <!-- ─── تبدیل ساعت (زیرگروه) ─── -->
+        <div id="sub-timezone" class="group-sub">
         <div class="card tz-card">
           <h2 id="tzTitle">🕰️ تبدیل ساعت، منطقهٔ زمانی</h2>
 
@@ -253,6 +275,63 @@
           <h3 id="tzFaqTitle" class="tz-faq-title">سوال‌های رایج</h3>
           <div id="tzFaq" class="tz-faq"></div>
         </div>
+        </div>
+
+        <!-- ─── تبدیل واحد (زیرگروه) ─── -->
+        <div id="sub-unit" class="group-sub">
+        <section class="unit card-panel" aria-label="تبدیل واحد">
+          <h2 class="lit-title" id="unitTitle">📐 تبدیل واحد</h2>
+          <p class="fee-sub" id="unitSub">هر کمیت را به هر واحدی تبدیل کنید، از متر و مثقال تا گیگابایت و سال نوری.</p>
+          <div class="unit-cat-row">
+            <label for="unitCatSel" id="unitCatLbl">دستهٔ کمیت</label>
+            <select id="unitCatSel" class="unit-cat-sel"></select>
+          </div>
+          <div id="unitCats" class="unit-cats" hidden></div>
+          <div class="unit-main">
+            <div class="unit-row">
+              <div class="field"><label id="unitFromLbl">از</label><select id="unitFrom"></select></div>
+              <button id="unitSwap" class="icon-btn unit-swap" title="جابه‌جایی واحد‌ها">⇄</button>
+              <div class="field"><label id="unitToLbl">به</label><select id="unitTo"></select></div>
+            </div>
+            <div class="unit-amt">
+              <label for="unitAmount" id="unitAmountLbl">مقدار</label>
+              <input id="unitAmount" type="text" inputmode="decimal" autocomplete="off" value="۱" />
+            </div>
+            <div id="unitResult" class="unit-result"></div>
+            <h3 id="unitAllTitle" class="unit-all-title">همهٔ تبدیل‌ها</h3>
+            <div id="unitAll" class="unit-all"></div>
+            <p class="unit-note" id="unitNote">واحدهای سنتی (من، سیر، خروار) بر پایهٔ استانداردِ رایجِ بازارِ ایران است: من = ۳ کیلوگرم.</p>
+          </div>
+        </section>
+        </div>
+
+        <!-- ─── تبدیل اعداد ─── -->
+        <div id="sub-digits" class="group-sub">
+          <div class="card digits-card">
+            <h2 id="digitsTitle">🔢 تبدیل اعداد فارسی ⇄ انگلیسی</h2>
+            <p class="fee-sub" id="digitsSub">متن را بچسبانید و ارقام را با یک کلیک تبدیل کنید؛ نتیجه آمادهٔ کپی است.</p>
+            <div class="digits-io">
+              <div class="digits-box">
+                <label for="digitsInput" id="digitsInLbl">ورودی</label>
+                <textarea id="digitsInput" rows="5" placeholder="۰۱۲۳۴۵۶۷۸۹ یا 0123456789 …" dir="auto"></textarea>
+              </div>
+              <div class="digits-actions">
+                <button id="digitsToFa" class="primary-btn">→ فارسی ۰۱۲۳</button>
+                <button id="digitsToEn" class="primary-btn">→ انگلیسی 0123</button>
+                <button id="digitsSwap" class="ghost-btn" title="جابه‌جایی">⇅</button>
+              </div>
+              <div class="digits-box">
+                <label for="digitsOutput" id="digitsOutLbl">خروجی</label>
+                <textarea id="digitsOutput" rows="5" readonly dir="auto"></textarea>
+              </div>
+            </div>
+            <div id="digitsStats" class="digits-stats"></div>
+            <div class="digits-actions-row">
+              <button id="digitsCopy" class="ghost-btn">کپی نتیجه</button>
+              <button id="digitsClear" class="ghost-btn">پاک‌کردن</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ─── ماشین حساب ─── -->
@@ -272,8 +351,15 @@
         </section>
       </section>
 
-      <!-- ─── محاسبهٔ کارت به کارت ─── -->
+      <!-- ─── مالی (گروه: کارت به کارت · وام · حقوق) ─── -->
       <section id="tab-fee" class="panel">
+        <div class="group-subtabs" id="feeSubtabs">
+          <button data-sub="fee" data-i18n="subFee" class="group-subtab active">💳 کارت به کارت</button>
+          <button data-sub="loan" data-i18n="subLoan" class="group-subtab">🏦 وام و اقساط</button>
+          <button data-sub="salary" data-i18n="subSalary" class="group-subtab">🧾 حقوق و دستمزد</button>
+        </div>
+
+        <div id="sub-fee" class="group-sub active">
         <section class="fee card-panel" aria-label="محاسبهٔ کارمزد کارت به کارت">
           <h2 class="lit-title" id="feeTitle">💳 کارمزد کارت به کارت و خدمات بانکی، تعرفهٔ ۱۴۰۵</h2>
 
@@ -330,34 +416,49 @@
             <p class="fee-warn" id="feeS5p2">⚠️ این ابزار راهنماست و جایگزینِ اعلامِ نرخِ نهاییِ بانک در لحظهٔ انجامِ تراکنش نیست. همهٔ اعداد به تومان نمایش داده شده‌اند.</p>
           </div>
         </section>
-      </section>
+        </div>
 
-      <!-- ─── تبدیل واحد ─── -->
-      <section id="tab-unit" class="panel">
-        <section class="unit card-panel" aria-label="تبدیل واحد">
-          <h2 class="lit-title" id="unitTitle">📐 تبدیل واحد</h2>
-          <p class="fee-sub" id="unitSub">هر کمیت را به هر واحدی تبدیل کنید، از متر و مثقال تا گیگابایت و سال نوری.</p>
-          <div class="unit-cat-row">
-            <label for="unitCatSel" id="unitCatLbl">دستهٔ کمیت</label>
-            <select id="unitCatSel" class="unit-cat-sel"></select>
-          </div>
-          <div id="unitCats" class="unit-cats" hidden></div>
-          <div class="unit-main">
-            <div class="unit-row">
-              <div class="field"><label id="unitFromLbl">از</label><select id="unitFrom"></select></div>
-              <button id="unitSwap" class="icon-btn unit-swap" title="جابه‌جایی واحد‌ها">⇄</button>
-              <div class="field"><label id="unitToLbl">به</label><select id="unitTo"></select></div>
+        <!-- ─── وام و اقساط ─── -->
+        <div id="sub-loan" class="group-sub">
+          <section class="loan card-panel" aria-label="محاسبهٔ وام و اقساط">
+            <h2 class="lit-title" id="loanTitle">🏦 محاسبهٔ وام و اقساط</h2>
+            <p class="fee-sub" id="loanSub">مبلغ، نرخ و مدت را بدهید؛ قسطِ ماهانه، مجموعِ بازپرداخت و جدولِ اقساط حساب می‌شود.</p>
+            <div class="loan-form">
+              <div class="field"><label id="loanAmountLbl">مبلغ وام (تومان)</label><input id="loanAmount" type="text" inputmode="numeric" autocomplete="off" value="۵۰۰٬۰۰۰٬۰۰۰" /></div>
+              <div class="field"><label id="loanRateLbl">نرخ سود سالانه (٪)</label><input id="loanRate" type="text" inputmode="decimal" autocomplete="off" value="۲۳" /></div>
+              <div class="field"><label id="loanYearsLbl">مدت (سال)</label><input id="loanYears" type="text" inputmode="decimal" autocomplete="off" value="۳" /></div>
+              <div class="field"><label id="loanTypeLbl">نوع بازپرداخت</label>
+                <select id="loanType">
+                  <option value="annuity">قسط مساوی (معمولِ بانکی)</option>
+                  <option value="straight">پرداختِ اصلِ مساوی</option>
+                </select>
+              </div>
+              <button id="btnLoan" class="primary-btn">محاسبه</button>
             </div>
-            <div class="unit-amt">
-              <label for="unitAmount" id="unitAmountLbl">مقدار</label>
-              <input id="unitAmount" type="text" inputmode="decimal" autocomplete="off" value="۱" />
+            <div id="loanResult"></div>
+            <div id="loanTable"></div>
+          </section>
+        </div>
+
+        <!-- ─── حقوق و دستمزد ─── -->
+        <div id="sub-salary" class="group-sub">
+          <section class="salary card-panel" aria-label="محاسبهٔ حقوق و دستمزد">
+            <h2 class="lit-title" id="salaryTitle">🧾 لیست حقوق و دستمزد ۱۴۰۵</h2>
+            <p class="fee-sub" id="salarySub">حقوقِ ماهانه را بدهید؛ بیمه، مالیاتِ پلکانی و خالصِ پرداختی طبقِ قانونِ ۱۴۰۵ حساب می‌شود.</p>
+            <div class="loan-form">
+              <div class="field"><label id="salaryAmountLbl">حقوق و مزایای مشمول (تومان/ماه)</label><input id="salaryAmount" type="text" inputmode="numeric" autocomplete="off" value="۶۰٬۰۰۰٬۰۰۰" /></div>
+              <div class="field"><label class="chk loan-chk"><input type="checkbox" id="salaryInsured" checked /><span id="salaryInsuredLbl">بیمهٔ تأمین اجتماعی دارم</span></label></div>
+              <button id="btnSalary" class="primary-btn">محاسبه</button>
             </div>
-            <div id="unitResult" class="unit-result"></div>
-            <h3 id="unitAllTitle" class="unit-all-title">همهٔ تبدیل‌ها</h3>
-            <div id="unitAll" class="unit-all"></div>
-            <p class="unit-note" id="unitNote">واحدهای سنتی (من، سیر، خروار) بر پایهٔ استانداردِ رایجِ بازارِ ایران است: من = ۳ کیلوگرم.</p>
-          </div>
-        </section>
+            <div id="salaryResult"></div>
+            <div id="salaryTable"></div>
+            <div class="fee-sec fee-src">
+              <h3 id="salarySrcTitle">دربارهٔ داده‌ها</h3>
+              <p id="salarySrcP1">مبنای محاسبه: معافیتِ ماهانهٔ ۴۰ میلیون تومان و پله‌های ۱۰ تا ۳۰ درصدِ قانونِ بودجهٔ ۱۴۰۵؛ بیمهٔ سهمِ کارمند ۷٪ با سقفِ ۷ برابرِ حداقل‌دستمزد. از مبنای مالیات، دو-هفتمِ بیمهٔ سهمِ کارمند کسر می‌شود (مادهٔ ۹۱).</p>
+              <p class="fee-warn" id="salarySrcP2">⚠️ این ابزار راهنماست و جایگزینِ فیشِ حقوقی و اعلامِ سازمان‌ها نیست؛ معافیت‌ها و مزایای فردی می‌تواند نتیجه را تغییر دهد.</p>
+            </div>
+          </section>
+        </div>
       </section>
 
       <!-- ─── اوقات شرعی + قبله ─── -->
@@ -527,6 +628,73 @@
         </section>
       </section>
 
+      <!-- ─── ابزارها (گروه: رمز عبور · QR · شمارشگر متن) ─── -->
+      <section id="tab-tools" class="panel">
+        <div class="group-subtabs" id="toolsSubtabs">
+          <button data-sub="password" data-i18n="subPassword" class="group-subtab active">🔑 رمز عبور</button>
+          <button data-sub="qr" data-i18n="subQr" class="group-subtab">📱 کد QR</button>
+          <button data-sub="textcount" data-i18n="subTextcount" class="group-subtab">📊 شمارشگر متن</button>
+        </div>
+
+        <!-- ─── تولید رمز عبور ─── -->
+        <div id="sub-password" class="group-sub active">
+          <div class="card pw-card">
+            <h2 id="pwTitle">🔑 تولید رمز عبور امن</h2>
+            <div class="pw-out-wrap">
+              <div id="pwOutput" class="pw-output" dir="ltr">—</div>
+              <button id="pwRefresh" class="icon-btn" title="تولید دوباره">
+                <svg viewBox="0 0 24 24" class="ico"><path d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6" /></svg>
+              </button>
+            </div>
+            <div class="pw-meter"><div id="pwBar"></div></div>
+            <div id="pwStrength" class="pw-strength"></div>
+            <div class="pw-controls">
+              <label class="pw-len"><span id="pwLenLbl">طول: ۱۶</span><input id="pwLen" type="range" min="6" max="64" value="16" /></label>
+              <label class="chk"><input type="checkbox" id="pwLower" checked /><span>a-z</span></label>
+              <label class="chk"><input type="checkbox" id="pwUpper" checked /><span>A-Z</span></label>
+              <label class="chk"><input type="checkbox" id="pwDigit" checked /><span>0-9</span></label>
+              <label class="chk"><input type="checkbox" id="pwSymbol" checked /><span>#!?</span></label>
+              <label class="chk"><input type="checkbox" id="pwNoAmbig" /><span id="pwNoAmbigLbl">حذف 0O1lI</span></label>
+            </div>
+            <div class="digits-actions-row">
+              <button id="pwCopy" class="primary-btn">کپی رمز</button>
+            </div>
+            <p class="unit-note" id="pwNote">کلیدسازی روی همین دستگاه و کاملاً آفلاین انجام می‌شود؛ چیزی به هیچ سروری ارسال نمی‌شود.</p>
+          </div>
+        </div>
+
+        <!-- ─── کد QR ─── -->
+        <div id="sub-qr" class="group-sub">
+          <div class="card qr-card">
+            <h2 id="qrTitle">📱 سازندهٔ کد QR</h2>
+            <p class="fee-sub" id="qrSub">متن یا نشانی را وارد کنید، کد را بگیرید و دانلود کنید — کاملاً آفلاین روی همین دستگاه.</p>
+            <div class="qr-form">
+              <input id="qrInput" type="text" placeholder="مثلاً https://anytool.ir" dir="auto" autocomplete="off" />
+              <button id="btnQr" class="primary-btn">ساخت کد</button>
+            </div>
+            <div class="qr-canvas-wrap" id="qrWrap" hidden>
+              <canvas id="qrCanvas" width="512" height="512"></canvas>
+            </div>
+            <div class="digits-actions-row">
+              <button id="qrDownload" class="primary-btn" hidden>دانلود PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── شمارشگر متن ─── -->
+        <div id="sub-textcount" class="group-sub">
+          <div class="card tc-card">
+            <h2 id="tcTitle">📊 شمارشگر متن</h2>
+            <p class="fee-sub" id="tcSub">کلمه، کاراکتر، جمله و زمانِ مطالعه/گفتار — زنده و بی‌نگرانیِ حریمِ خصوصی.</p>
+            <textarea id="tcInput" rows="8" placeholder="متن را اینجا بنویسید یا بچسبانید…" dir="auto"></textarea>
+            <div id="tcStats" class="tc-stats"></div>
+            <div class="digits-actions-row">
+              <button id="tcClear" class="ghost-btn">پاک‌کردن</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ─── شخصی‌سازی ─── -->
     </main>
 
@@ -582,10 +750,31 @@
       <div id="settingsPersonal" class="settings-personal">
         <!-- v0.8: همهٔ امکاناتِ شخصی‌سازی — رنگ، فونت، گردی، پس‌زمینه، ارقام، شهر -->
       </div>
+      <div class="setting-row setting-backup">
+        <label id="backupTitle">پشتیبان‌گیری و بازیابی</label>
+        <div class="backup-btns">
+          <button type="button" id="btnBackupExport" class="ghost-btn">⤓ خروجی پشتیبان</button>
+          <button type="button" id="btnBackupImport" class="ghost-btn">⤒ بازیابی از فایل</button>
+          <input id="backupFile" type="file" accept="application/json,.json" hidden />
+        </div>
+        <p class="backup-hint" id="backupHint">تنظیمات، یادداشت‌ها و شخصی‌سازی در یک فایل JSON ذخیره می‌شوند.</p>
+      </div>
       <div class="setting-actions">
         <button value="cancel" class="ghost-btn">بستن</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- ─── کارتِ اشتراکِ تاریخ ─── -->
+  <dialog id="shareDlg" class="share-dlg">
+    <h3 id="shareDlgTitle">کارتِ تاریخ</h3>
+    <div class="share-canvas-wrap"><canvas id="shareCanvas" width="1080" height="1350"></canvas></div>
+    <div class="share-dlg-actions">
+      <button id="shareDownload" class="primary-btn">دانلود تصویر</button>
+      <button id="shareSend" class="ghost-btn">اشتراک‌گذاری</button>
+      <button id="shareCopyLink" class="ghost-btn">کپی لینک</button>
+      <button id="shareClose" class="ghost-btn">بستن</button>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" hidden></div>
@@ -658,6 +847,7 @@
     </div>
   </dialog>
 
+  <script src="js/vendor/qrcode.min.js"></script>
   <script src="js/vendor/chess.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>

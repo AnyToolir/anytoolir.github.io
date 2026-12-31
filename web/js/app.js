@@ -13,6 +13,9 @@ import { initGames } from "./games/index.js";
 import { initWeather } from "./weather.js";
 import { initNotes } from "./notes.js";
 import { initPersonalize, applyVisualPrefs } from "./personalize.js";
+import { initAge, initDigits, updateConvertLang } from "./extras-convert.js";
+import { initLoan, initSalary, updateFinanceLang } from "./extras-finance.js";
+import { initPassword, initQr, initTextCount, initBackup, updateToolsLang } from "./extras-tools.js";
 
 /* ─── ابزارها ─── */
 
@@ -179,6 +182,15 @@ async function boot() {
   // آب‌و‌هوا، یادداشت‌ها و شخصی‌سازی (v0.7)
   initWeather({ cities: state.cities, api });
   initNotes({ api, todayJdn: state.todayJdn });
+  // v1.1: ابزارهای جدید — سن/اعداد، وام/حقوق، رمز/QR/شمارشگر/پشتیبان
+  initAge({ api, toast, lang: () => state.lang, todayJdn: () => state.todayJdn, hijriOffset: () => state.hijriOffset });
+  initDigits({ toast });
+  initLoan();
+  initSalary();
+  initPassword({ toast });
+  initQr({ toast });
+  initTextCount();
+  initBackup({ toast });
   initPersonalize({
     cities: state.cities,
     getLang: () => state.lang,
@@ -229,14 +241,19 @@ function applyLang() {
   $("brandHome").setAttribute("aria-label", "AnyTool — " + L("brandHome"));
   // عنوان صفحه
   document.title = state.lang === "fa" ? "AnyTool | جعبه‌ابزار آنلاین فارسی، تقویم و ابزارهای روزمره" : "AnyTool | The Persian Online Toolbox — Calendar, Prayer Times & Everyday Tools";
-  // زبانه‌ها و متن‌های ثابت
-  const tabs = { calendar: "tabCalendar", convert: "tabConvert", timezone: "tabTimezone", calc: "tabCalc", fee: "tabFee", unit: "tabUnit", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes" };
+  // زبانه‌ها و متن‌های ثابت — v1.1: گروه‌بندی (تبدیل‌ها/مالی/ابزارها با زیرمنو)
+  const tabs = { calendar: "tabCalendar", convert: "tabConverters", calc: "tabCalc", fee: "tabFinance", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes", tools: "tabTools" };
   // زیرتب‌های اوقات شرعی (اوقات / قبله)
   $("qiblaTitle").textContent = L("qiblaTitle");
   document.querySelectorAll("#prayerSubtabs .prayer-subtab").forEach((b) => {
     b.textContent = b.dataset.sub === "prayer" ? "🕐 " + L("prayerTitle") : "🧭 " + L("qiblaTitle");
   });
   for (const [el, key] of Object.entries(tabs)) document.querySelector(`[data-tab="${el}"]`).textContent = L(key);
+  // برچسبِ زیرمنوهای گروهی
+  document.querySelectorAll(".group-subtab").forEach((b) => { b.textContent = L(b.dataset.i18n); });
+  updateConvertLang();
+  updateFinanceLang();
+  updateToolsLang();
   $("btnToday").textContent = L("today");
   $("btnPrev").setAttribute("aria-label", L("prevMonth"));
   $("btnNext").setAttribute("aria-label", L("nextMonth"));
@@ -524,6 +541,147 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
+/* ─── کارتِ تصویریِ تاریخ (v1.1) ─── */
+
+function cellFileName(cell) {
+  const j = cell.jalali;
+  return `${j.y}-${String(j.m).padStart(2, "0")}-${String(j.d).padStart(2, "0")}`;
+}
+
+async function drawShareCard(cell) {
+  const canvas = $("shareCanvas");
+  const c = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const fa = state.lang === "fa";
+  const F = fa ? "Shabnam" : "Shabnam";
+
+  // فونت‌ها آماده باشند
+  try {
+    await Promise.all([
+      document.fonts.load("700 120px " + F),
+      document.fonts.load("400 40px " + F),
+    ]);
+    await document.fonts.ready;
+  } catch {}
+
+  // پس‌زمینه: گرادیانِ تیرهٔ برند
+  const bg = c.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#0d1520");
+  bg.addColorStop(0.55, "#12222e");
+  bg.addColorStop(1, "#0d1a24");
+  c.fillStyle = bg;
+  c.fillRect(0, 0, W, H);
+
+  // هالهٔ فیروزه‌ایِ ملایم
+  const glow = c.createRadialGradient(W * 0.85, H * 0.12, 40, W * 0.85, H * 0.12, 620);
+  glow.addColorStop(0, "rgba(79, 184, 168, 0.16)");
+  glow.addColorStop(1, "rgba(79, 184, 168, 0)");
+  c.fillStyle = glow;
+  c.fillRect(0, 0, W, H);
+
+  // ─── لوگو: Aی هندسی + نقطهٔ مسی (همان هدر) ───
+  const lx = 96, ly = 118, ls = 116; // مرکز و مقیاس
+  c.lineCap = "round";
+  c.lineWidth = 13;
+  c.strokeStyle = "#4fb8a8";
+  const top = { x: lx, y: ly - ls * 0.65 };
+  const botL = { x: lx - ls * 0.52, y: ly + ls * 0.65 };
+  const botR = { x: lx + ls * 0.52, y: ly + ls * 0.65 };
+  const barY = ly + ls * 0.2;
+  c.beginPath(); c.moveTo(top.x, top.y); c.lineTo(botL.x, botL.y); c.stroke();
+  c.beginPath(); c.moveTo(top.x, top.y); c.lineTo(botR.x, botR.y); c.stroke();
+  c.beginPath(); c.moveTo(lx - ls * 0.3, barY); c.lineTo(lx + ls * 0.44, barY); c.stroke();
+  c.fillStyle = "#d97e4a";
+  c.beginPath(); c.arc(lx + ls * 0.62, barY, 13, 0, Math.PI * 2); c.fill();
+
+  // برند
+  c.fillStyle = "#f2f7fa";
+  c.font = `700 64px ${F}`;
+  c.textAlign = fa ? "right" : "left";
+  c.textBaseline = "alphabetic";
+  c.fillText("AnyTool", fa ? W - 96 : 96, 158);
+  c.fillStyle = "#8fa8b8";
+  c.font = `400 36px ${F}`;
+  c.fillText(L("brandTag"), fa ? W - 96 : 96, 210);
+
+  // جداکننده
+  c.strokeStyle = "rgba(79, 184, 168, 0.35)";
+  c.lineWidth = 3;
+  c.beginPath(); c.moveTo(96, 300); c.lineTo(W - 96, 300); c.stroke();
+
+  // ─── روزِ هفته ───
+  c.fillStyle = "#4fb8a8";
+  c.font = `700 54px ${F}`;
+  c.fillText(weekdayName(cell), fa ? W - 96 : 96, 400);
+
+  // ─── روزِ بزرگِ شمسی ───
+  const { jm, gm, hm } = monthNames(cell);
+  c.fillStyle = "#ffffff";
+  c.font = `700 200px ${F}`;
+  const jday = D(cell.jalali.d);
+  c.fillText(jday, fa ? W - 96 : 96, 600);
+
+  // ماه و سالِ شمسی
+  c.font = `700 64px ${F}`;
+  c.fillStyle = "#e8f0f4";
+  c.fillText(`${jm} ${D(cell.jalali.y)}`, fa ? W - 96 : 96, 700);
+
+  // میلادی و قمری
+  c.font = `400 42px ${F}`;
+  c.fillStyle = "#9fb3c8";
+  c.fillText(`${L("gregDate")}: ${D(cell.greg.d)} ${gm} ${D(cell.greg.y)}`, fa ? W - 96 : 96, 780);
+  c.fillText(`${L("hijriDate")}: ${D(cell.hijri.d)} ${hm} ${D(cell.hijri.y)}`, fa ? W - 96 : 96, 845);
+
+  // ─── مناسبت‌ها ───
+  const occs = (cell.occ || []).slice(0, 2).map((o) => (fa ? o.fa : o.en));
+  let oy = 940;
+  if (occs.length) {
+    for (const occ of occs) {
+      // پس‌زمینهٔ چیپ
+      c.font = `700 44px ${F}`;
+      const tw = c.measureText(occ).width;
+      const pad = 34;
+      const bw = tw + pad * 2;
+      const bx = fa ? W - 96 - bw : 96;
+      c.fillStyle = "rgba(79, 184, 168, 0.14)";
+      roundRect(c, bx, oy - 60, bw, 84, 42);
+      c.fill();
+      c.strokeStyle = "rgba(79, 184, 168, 0.45)";
+      c.lineWidth = 2.5;
+      roundRect(c, bx, oy - 60, bw, 84, 42);
+      c.stroke();
+      c.fillStyle = "#7fd4c6";
+      c.textAlign = fa ? "right" : "left";
+      c.fillText(occ, fa ? W - 96 - pad : 96 + pad, oy);
+      oy += 124;
+    }
+  }
+
+  // ─── پانویس ───
+  c.strokeStyle = "rgba(79, 184, 168, 0.35)";
+  c.lineWidth = 3;
+  c.beginPath(); c.moveTo(96, H - 200); c.lineTo(W - 96, H - 200); c.stroke();
+  c.fillStyle = "#8fa8b8";
+  c.font = `400 40px ${F}`;
+  c.textAlign = fa ? "right" : "left";
+  c.fillText("anytool.ir", fa ? W - 96 : 96, H - 120);
+  c.fillStyle = "#5f7488";
+  c.font = `400 32px ${F}`;
+  c.textAlign = fa ? "left" : "right";
+  c.fillText(fa ? "جعبه‌ابزارِ آنلاینِ فارسی" : "The Persian Online Toolbox", fa ? 96 : W - 96, H - 120);
+  c.textAlign = fa ? "right" : "left";
+}
+
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
 /* ─── ناوبری ─── */
 
 function shiftMonth(delta) {
@@ -788,6 +946,19 @@ function bindEvents() {
     if (btn) switchTab(btn.dataset.tab);
   });
 
+  // زیرمنوهای گروهی (تبدیل‌ها / مالی / ابزارها) — همان الگوی اوقات/قبله
+  const bindGroupSubtabs = (barId) => {
+    const bar = $(barId);
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest(".group-subtab");
+      if (!b) return;
+      bar.querySelectorAll(".group-subtab").forEach((x) => x.classList.toggle("active", x === b));
+      const panel = bar.closest(".panel");
+      panel.querySelectorAll(":scope > .group-sub").forEach((x) => x.classList.toggle("active", x.id === `sub-${b.dataset.sub}`));
+    });
+  };
+  ["convertSubtabs", "feeSubtabs", "toolsSubtabs"].forEach(bindGroupSubtabs);
+
   // لوگو = خانه: از هر جای سایت (حتی داخل بازی/یادداشت/تنظیمات) به تقویم برمی‌گردد
   $("brandHome").addEventListener("click", () => {
     document.querySelectorAll("dialog[open]").forEach((d) => d.close());
@@ -855,24 +1026,43 @@ function bindEvents() {
     renderDayPanel();
   });
 
-  // اشتراک‌گذاری
+  // کارتِ تصویریِ تاریخ (v1.1): بوم ۱۰۸۰×۱۳۵۰ با برندِ AnyTool
   $("btnShare").addEventListener("click", async () => {
+    const cell = state.dayCell;
+    if (!cell) return;
+    await drawShareCard(cell);
+    $("shareDlg").showModal();
+  });
+  $("shareClose").addEventListener("click", () => $("shareDlg").close());
+  $("shareCopyLink").addEventListener("click", async () => {
     const url = `${location.origin}${location.pathname}#d=${state.selectedJdn}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast(L("shareCopied"));
+    } catch {}
+  });
+  $("shareDownload").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = $("shareCanvas").toDataURL("image/png");
+    a.download = `anytool-${cellFileName(state.dayCell)}.png`;
+    a.click();
+  });
+  $("shareSend").addEventListener("click", async () => {
     const cell = state.dayCell;
     const text = state.lang === "fa" ? cell.titleFa : cell.titleEn;
+    const url = `${location.origin}${location.pathname}#d=${state.selectedJdn}`;
     try {
-      if (navigator.share) {
+      const blob = await new Promise((res) => $("shareCanvas").toBlob(res, "image/png"));
+      const file = new File([blob], `anytool-${cellFileName(cell)}.png`, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "AnyTool", text, url });
+      } else if (navigator.share) {
         await navigator.share({ title: "AnyTool", text, url });
       } else {
-        await navigator.clipboard.writeText(url);
-        toast(L("shareCopied"));
-      }
-    } catch {
-      try {
         await navigator.clipboard.writeText(`${text}\n${url}`);
         toast(L("shareTextCopied"));
-      } catch {}
-    }
+      }
+    } catch {}
   });
 
   // تبدیل

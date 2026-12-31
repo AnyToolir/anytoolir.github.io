@@ -3361,3 +3361,213 @@ dialog:not([open]) { display: none !important; }
 .settings-personal .pr-row { padding: 8px 0; }
 .settings-personal .pr-actions { padding: 4px 0 8px; }
 dialog.settings { max-height: 86vh; }
+
+/* ═══════════ v1.1: زیرمنوهای گروهی (تبدیل‌ها / مالی / ابزارها) ═══════════ */
+.group-subtabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.group-subtab {
+  font-family: var(--font-display);
+  font-size: .95rem;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all .15s;
+}
+.group-subtab:hover { border-color: var(--accent); color: var(--primary); }
+.group-subtab.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  border-color: var(--primary);
+}
+.group-sub { display: none; }
+.group-sub.active { display: block; }
+
+/* ─── محاسبهٔ سن ─── */
+.age-big {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 18px 10px 6px;
+  font-family: var(--font-display);
+}
+.age-num { font-size: 2.1rem; font-weight: 700; color: var(--primary); }
+.age-unit { color: var(--muted); font-size: .95rem; }
+.age-sep { color: var(--muted); }
+.age-card .occ-chip { margin: 8px auto 0; width: fit-content; display: flex; }
+.age-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.age-row .dt-label { color: var(--muted); font-size: .75rem; }
+.age-row .dt-val { font-weight: 700; font-size: .95rem; }
+.age-card .date-rows { display: grid; gap: 8px; margin-top: 12px; }
+
+/* ─── تبدیل اعداد ─── */
+.digits-io { display: grid; gap: 10px; margin: 14px 0; }
+.digits-box { display: flex; flex-direction: column; gap: 6px; }
+.digits-box label { font-size: .78rem; color: var(--muted); }
+.digits-box textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 96px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--primary);
+  font: inherit;
+  line-height: 1.9;
+}
+.digits-box textarea:focus { outline: none; border-color: var(--accent); }
+.digits-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.digits-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.digits-actions-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ─── وام و حقوق ─── */
+.loan-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 14px 0; }
+.loan-form .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 140px; }
+.loan-form label { font-size: .78rem; color: var(--muted); }
+.loan-chk { align-items: center; gap: 8px; padding-bottom: 10px; }
+.chk { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: .9rem; color: var(--primary); }
+.chk input { width: 17px; height: 17px; accent-color: var(--primary); }
+.loan-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 14px 0; }
+.loan-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.loan-stat .ls-lbl { font-size: .74rem; color: var(--muted); }
+.loan-stat .ls-val { font-weight: 700; font-size: 1.05rem; color: var(--primary); }
+.loan-stat .ls-val small { font-size: .7rem; color: var(--muted); font-weight: 400; }
+.loan-stat.neg .ls-val { color: var(--holiday, #e2607a); }
+.loan-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
+.loan-bar-p { background: var(--accent); height: 100%; }
+.loan-bar-i { background: var(--holiday, #e2607a); flex: 1; height: 100%; }
+.loan-bar-legend { display: flex; gap: 16px; margin: 8px 0 4px; font-size: .78rem; color: var(--muted); }
+.loan-bar-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-inline-end: 5px; }
+.dot-p { background: var(--accent); }
+.dot-i { background: var(--holiday, #e2607a); }
+.loan-tbl-wrap { max-height: 420px; }
+.loan-tbl td, .loan-tbl th { white-space: nowrap; }
+.loan-tbl .td-b { font-weight: 700; }
+.loan-toggle { margin-top: 10px; }
+
+/* ─── رمز عبور ─── */
+.pw-out-wrap { display: flex; gap: 10px; align-items: stretch; margin: 14px 0 10px; }
+.pw-output {
+  flex: 1;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px dashed var(--accent);
+  background: var(--surface-2);
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.pw-meter { height: 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; }
+.pw-bar-fill { height: 100%; width: 0; transition: width .25s ease, background .25s; }
+.pw-bar-fill.weak { background: var(--holiday, #e2607a); }
+.pw-bar-fill.fair { background: #e2b04a; }
+.pw-bar-fill.strong { background: var(--accent); }
+.pw-bar-fill.vstrong { background: #35c48d; }
+.pw-strength { font-size: .8rem; color: var(--muted); margin: 8px 2px 14px; }
+.pw-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.pw-len { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
+.pw-len input[type="range"] { accent-color: var(--primary); width: 130px; }
+.pw-card .unit-note { margin-top: 12px; }
+
+/* ─── کد QR ─── */
+.qr-form { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.qr-form input { flex: 1; min-width: 220px; }
+.qr-canvas-wrap { display: flex; justify-content: center; margin: 8px 0 14px; }
+.qr-canvas-wrap canvas {
+  width: min(320px, 80vw);
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+}
+
+/* ─── شمارشگر متن ─── */
+.tc-card textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 150px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--primary);
+  font: inherit;
+  line-height: 2;
+  margin: 12px 0;
+}
+.tc-card textarea:focus { outline: none; border-color: var(--accent); }
+.tc-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.tc-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.tc-num { font-size: 1.4rem; font-weight: 700; color: var(--primary); font-family: var(--font-display); }
+.tc-lbl { font-size: .74rem; color: var(--muted); }
+.tc-time .tc-sub { font-size: .95rem; font-weight: 700; color: var(--accent); }
+
+/* ─── پشتیبان‌گیری در تنظیمات ─── */
+.setting-backup { flex-direction: column; align-items: stretch; gap: 8px; }
+.setting-backup > label { font-size: .85rem; color: var(--primary); }
+.backup-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.backup-hint { font-size: .74rem; color: var(--muted); }
+
+/* ─── کارتِ تاریخ ─── */
+.share-dlg {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--primary);
+  padding: 20px;
+  max-width: min(92vw, 420px);
+  width: 100%;
+}
+.share-dlg::backdrop { background: rgba(4, 10, 16, .66); backdrop-filter: blur(3px); }
+.share-dlg h3 { margin: 0 0 12px; font-family: var(--font-display); }
+.share-canvas-wrap { display: flex; justify-content: center; }
+.share-canvas-wrap canvas {
+  width: min(300px, 74vw);
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 36px rgba(0,0,0,.25);
+}
+.share-dlg-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }

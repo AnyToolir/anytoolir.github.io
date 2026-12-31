@@ -37,4 +37,6 @@
     <string name="qibla_bearing">زاویهٔ قبله</string>
     <string name="qibla_distance">فاصله تا کعبه</string>
     <string name="gps_permission_needed">برای موقعیت دقیق، اجازهٔ مکان را بدهید</string>
+    <string name="widget_date_label">تقویم AnyTool</string>
+    <string name="widget_date_desc">تاریخِ امروز در سه تقویمِ شمسی، میلادی و قمری</string>
 </resources>

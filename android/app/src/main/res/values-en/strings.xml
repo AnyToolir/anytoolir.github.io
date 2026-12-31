@@ -37,4 +37,6 @@
     <string name="qibla_bearing">Qibla bearing</string>
     <string name="qibla_distance">Distance to Kaaba</string>
     <string name="gps_permission_needed">Grant location permission for an accurate position</string>
+    <string name="widget_date_label">AnyTool Calendar</string>
+    <string name="widget_date_desc">Today's date in the Jalali, Gregorian and Hijri calendars</string>
 </resources>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ویجتِ تقویمِ امروز — AnyTool -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/widget_weekday"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#4FB8A8"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:text="—" />
+
+    <TextView
+        android:id="@+id/widget_jalali"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="#F2F7FA"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:text="—" />
+
+    <TextView
+        android:id="@+id/widget_greg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="#9FB3C8"
+        android:textSize="12sp"
+        android:text="—" />
+
+    <TextView
+        android:id="@+id/widget_hijri"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="#9FB3C8"
+        android:textSize="12sp"
+        android:text="—" />
+
+    <TextView
+        android:id="@+id/widget_occ"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="#7FD4C6"
+        android:textSize="12sp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:visibility="gone"
+        android:text="" />
+</LinearLayout>
