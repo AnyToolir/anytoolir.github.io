@@ -92,7 +92,7 @@ export const STRINGS = {
     tzSwap: "جابه‌جاییِ دو منطقه",
     tzCopy: "کپی لینک",
     tzCopied: "کپی شد",
-    tzDatePrompt: "تاریخِ میلادی به شکل YYYY-MM-DD (خالی = امروز):",
+    tzDateTitle: "تاریخِ مبدا (برای ساعتِ تابستانی)",
     tzMinus30: "۳۰ دقیقه زودتر",
     tzPlus30: "۳۰ دقیقه دیرتر",
     tzFaqTitle: "سوال‌های رایج دربارهٔ تبدیل ساعت",
@@ -579,6 +579,20 @@ export const STRINGS = {
     subQr: "📱 کد QR",
     subTextcount: "📊 شمارشگر متن",
 
+    /* ═══ v1.2: صفحهٔ امکانات + انتخابگر تاریخ ═══ */
+    tabFeatures: "امکانات",
+    featHeroTitle: "✨ هر چه در AnyTool هست، یک‌جا",
+    featHeroSub: "راهنمای تصویریِ تمامِ ابزارها — روی هر کارت یا برچسب کلیک کنید تا مستقیم به همان ابزار بروید.",
+    featMeta1: "۱۲ گروهِ ابزار",
+    featMeta2: "بیش از ۲۵ ابزار",
+    featMeta3: "کاملاً آفلاین (PWA)",
+    featMeta4: "دوزبانه — فارسی/English",
+    featGo: "مشاهدهٔ ابزار",
+    featGoSettings: "باز کردنِ تنظیمات",
+    featGoAndroid: "دریافت از گیت‌هاب",
+    dpDefaultTitle: "انتخاب تاریخ",
+    dpEmpty: "ماهِ نامعتبر",
+
     /* ═══ محاسبهٔ سن ═══ */
     ageTitle: "🎂 محاسبهٔ سن",
     ageSub: "تاریخ تولد را به شمسی وارد کنید؛ سنِ دقیق، روزِ تولد و تولدِ بعدی حساب می‌شود.",
@@ -742,7 +756,7 @@ export const STRINGS = {
     tzSwap: "Swap the two zones",
     tzCopy: "Copy link",
     tzCopied: "Copied",
-    tzDatePrompt: "Date as YYYY-MM-DD (empty = today):",
+    tzDateTitle: "Source date (for daylight saving)",
     tzMinus30: "30 min earlier",
     tzPlus30: "30 min later",
     tzFaqTitle: "Frequently asked questions",
@@ -1229,6 +1243,20 @@ export const STRINGS = {
     subPassword: "🔑 Password",
     subQr: "📱 QR Code",
     subTextcount: "📊 Text Counter",
+
+    /* ═══ v1.2: features page + date picker ═══ */
+    tabFeatures: "Features",
+    featHeroTitle: "✨ Everything in AnyTool, in one place",
+    featHeroSub: "A visual guide to every tool — click any card or chip to jump straight to it.",
+    featMeta1: "12 tool groups",
+    featMeta2: "25+ tools",
+    featMeta3: "Fully offline (PWA)",
+    featMeta4: "Bilingual — فارسی/English",
+    featGo: "Open tool",
+    featGoSettings: "Open Settings",
+    featGoAndroid: "Get it on GitHub",
+    dpDefaultTitle: "Pick a date",
+    dpEmpty: "Invalid month",
 
     /* ═══ Age ═══ */
     ageTitle: "🎂 Age Calculator",

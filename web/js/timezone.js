@@ -1,11 +1,14 @@
-// ═══ AnyTool — تبدیل ساعت (منطقهٔ زمانی) v0.8 ═══
+// ═══ AnyTool — تبدیل ساعت (منطقهٔ زمانی) v1.2 ═══
 // مبدلِ ساعتِ بینِ منطقه‌های زمانیِ دنیا با پشتیبانیِ کاملِ ساعتِ تابستانی (DST)
 // به سبکِ keyeh.app/tools/timezone-converter ولی یکپارچه با AnyTool:
 // انتخابِ مبدا/مقصد، ساعت و تاریخ، ±۳۰ دقیقه، جابه‌جایی، اختلافِ دو منطقه،
-// ساعتِ زندهٔ محلی، لینکِ اشتراک‌گذاری و سوال‌های رایج.
+// لینکِ اشتراک‌گذاری و سوال‌های رایج.
 // کاملاً آفلاین — همهٔ محاسبات با Intl API خودِ مرورگر.
+// v1.2: ارقامِ فارسی در ورودیِ ساعت پذیرفته می‌شوند؛ DST در لحظهٔ واقعیِ ورودی
+// سنجیده می‌شود (نه نیمه‌شبِ UTC) و تاریخ از تقویمِ باز‌شویِ شمسی انتخاب می‌شود.
 
-import { L, getLang, D } from "./i18n.js";
+import { L, getLang, D, enDigits } from "./i18n.js";
+import { openDatePicker } from "./date-picker.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -97,14 +100,18 @@ function todayISO() {
   return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
 }
 
-/** تاریخِ شمسیِ یک Date را برمی‌گرداند با Intl (fa-IR-u-ca-persian) */
-function jalaliStr(date, opts = {}) {
+/** ISO میلادی → {y, m, d} شمسی — برای بازکردنِ انتخابگر روی تاریخِ ذخیره‌شده */
+function gregISOToJalali(iso) {
   try {
-    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
-      timeZone: "UTC", weekday: opts.weekday ? "long" : undefined,
-      day: "numeric", month: "long", year: opts.year === false ? undefined : "numeric",
-    }).format(new Date(date.getTime() + realOffsetMinutes(currentToZone().tz, date) * 60000));
-  } catch { return ""; }
+    const [gy, gm, gd] = iso.split("-").map(Number);
+    const parts = new Intl.DateTimeFormat("en-u-ca-persian-nu-latn", {
+      timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric",
+    }).formatToParts(new Date(Date.UTC(gy, gm - 1, gd)));
+    const o = {};
+    for (const p of parts) o[p.type] = p.value;
+    const y = parseInt(o.year, 10), m = parseInt(o.month, 10), d = parseInt(o.day, 10);
+    return Number.isFinite(y) && Number.isFinite(m) && Number.isFinite(d) ? { y, m, d } : null;
+  } catch { return null; }
 }
 
 function currentToZone() { return zoneById(toZone); }
@@ -143,10 +150,14 @@ function render() {
   const wd = new Intl.DateTimeFormat(lang === "fa" ? "fa-IR-u-ca-persian" : "en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(jd);
   $("tzDateBtn").textContent = (dateISO || today) === today && !dateISO ? `${L("tzToday")}، ${wd}` : wd;
 
-  // محاسبه: مبدا → UTC → مقصد
-  const fromOffset = realOffsetMinutes(fz.tz, jd);
-  const toOffset = realOffsetMinutes(tz.tz, jd);
-  const asUTC = Date.UTC(sy, sm - 1, sd, h, m) - fromOffset * 60000;
+  // محاسبه: مبدا → UTC → مقصد — v1.2: اختلاف‌ها در «لحظهٔ واقعیِ» ورودی سنجیده می‌شوند
+  // (نه نیمه‌شبِ UTC روز) تا در روزهای جابه‌جاییِ ساعتِ تابستانی هم دقیق باشد.
+  const naive = Date.UTC(sy, sm - 1, sd, h, m);
+  let fromOffset = realOffsetMinutes(fz.tz, new Date(naive));
+  let asUTC = naive - fromOffset * 60000;
+  fromOffset = realOffsetMinutes(fz.tz, new Date(asUTC)); // پالایشِ دوم در لحظهٔ واقعی
+  asUTC = naive - fromOffset * 60000;
+  const toOffset = realOffsetMinutes(tz.tz, new Date(asUTC));
   const dstFrom = isDst(fz, new Date(asUTC));
   const dstTo = isDst(tz, new Date(asUTC));
 
@@ -235,27 +246,43 @@ export function initTimeZone() {
   $("tzToSel").addEventListener("change", (e) => { toZone = e.target.value; render(); });
   $("tzSwap").addEventListener("click", () => { [fromZone, toZone] = [toZone, fromZone]; render(); });
 
+  // v1.2: ورودیِ ساعت — ارقامِ فارسی/عربی/لاتین همه پذیرفته می‌شوند
+  // (قبلاً \d فقط لاتین را می‌گرفت و تایپِ فارسی، ساعت را صفر می‌کرد)
+  const parseHM = (raw, max) => {
+    const digits = enDigits(String(raw)).replace(/[^\d]/g, "");
+    if (!digits) return null;
+    const take = digits.length > 2 ? digits.slice(-2) : digits; // بیش از دو رقم → دو رقمِ آخر
+    return Math.min(max, parseInt(take, 10));
+  };
   $("tzHour").addEventListener("input", (e) => {
-    const v = e.target.value.replace(/[^\d]/g, "");
-    const h = Math.min(23, parseInt(v || "0", 10));
+    const h = parseHM(e.target.value, 23);
+    if (h === null) return;
     timeStr = `${String(h).padStart(2, "0")}:${timeStr.split(":")[1]}`;
     render();
   });
   $("tzMinute").addEventListener("input", (e) => {
-    const v = e.target.value.replace(/[^\d]/g, "");
-    const m = Math.min(59, parseInt(v || "0", 10));
+    const m = parseHM(e.target.value, 59);
+    if (m === null) return;
     timeStr = `${timeStr.split(":")[0]}:${String(m).padStart(2, "0")}`;
     render();
   });
+  // با فوکوس، عدد انتخاب می‌شود تا تایپِ تازه، مقدارِ قبلی را جایگزین کند
+  ["tzHour", "tzMinute"].forEach((id) => $(id).addEventListener("focus", (e) => e.target.select()));
+
   $("tzMinus30").addEventListener("click", () => shiftMinutes(-30));
   $("tzPlus30").addEventListener("click", () => shiftMinutes(30));
 
+  // v1.2: انتخابِ تاریخ از تقویمِ باز‌شو (شمسی) — به‌جای prompt میلادی
   $("tzDateBtn").addEventListener("click", () => {
-    const d = prompt(L("tzDatePrompt"), dateISO || todayISO());
-    if (d === null) return;
-    const m = d.trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-    if (m) { dateISO = `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`; render(); }
-    else { dateISO = ""; render(); }
+    openDatePicker({
+      value: dateISO ? gregISOToJalali(dateISO) : null,
+      title: L("tzDateTitle"),
+      onPick: (cell) => {
+        const iso = `${cell.greg.y}-${String(cell.greg.m).padStart(2, "0")}-${String(cell.greg.d).padStart(2, "0")}`;
+        dateISO = iso === todayISO() ? "" : iso; // انتخابِ امروز = برگشت به حالتِ «امروز»
+        render();
+      },
+    });
   });
 
   $("tzCopy").addEventListener("click", async () => {

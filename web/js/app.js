@@ -16,6 +16,8 @@ import { initPersonalize, applyVisualPrefs } from "./personalize.js";
 import { initAge, initDigits, updateConvertLang } from "./extras-convert.js";
 import { initLoan, initSalary, updateFinanceLang } from "./extras-finance.js";
 import { initPassword, initQr, initTextCount, initBackup, updateToolsLang } from "./extras-tools.js";
+import { initDatePicker, openDatePicker } from "./date-picker.js";
+import { initFeatures } from "./features.js";
 
 /* ─── ابزارها ─── */
 
@@ -191,6 +193,9 @@ async function boot() {
   initQr({ toast });
   initTextCount();
   initBackup({ toast });
+  // v1.2: انتخابگر تاریخ شمسی + صفحهٔ امکانات
+  initDatePicker({ api, hijriOffset: () => state.hijriOffset, todayJdn: () => state.todayJdn });
+  initFeatures({ go: goToTool });
   initPersonalize({
     cities: state.cities,
     getLang: () => state.lang,
@@ -242,7 +247,7 @@ function applyLang() {
   // عنوان صفحه
   document.title = state.lang === "fa" ? "AnyTool | جعبه‌ابزار آنلاین فارسی، تقویم و ابزارهای روزمره" : "AnyTool | The Persian Online Toolbox — Calendar, Prayer Times & Everyday Tools";
   // زبانه‌ها و متن‌های ثابت — v1.1: گروه‌بندی (تبدیل‌ها/مالی/ابزارها با زیرمنو)
-  const tabs = { calendar: "tabCalendar", convert: "tabConverters", calc: "tabCalc", fee: "tabFinance", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes", tools: "tabTools" };
+  const tabs = { calendar: "tabCalendar", convert: "tabConverters", calc: "tabCalc", fee: "tabFinance", prayer: "tabPrayer", lit: "tabLit", games: "tabGames", weather: "tabWeather", notes: "tabNotes", tools: "tabTools", features: "tabFeatures" };
   // زیرتب‌های اوقات شرعی (اوقات / قبله)
   $("qiblaTitle").textContent = L("qiblaTitle");
   document.querySelectorAll("#prayerSubtabs .prayer-subtab").forEach((b) => {
@@ -265,13 +270,15 @@ function applyLang() {
   $("convCal").options[0].textContent = L("jalaliDate");
   $("convCal").options[1].textContent = L("gregDate");
   $("convCal").options[2].textContent = L("hijriDate");
-  $("convY").previousElementSibling.textContent = L("year");
-  $("convM").previousElementSibling.textContent = L("month");
-  $("convD").previousElementSibling.textContent = L("day");
+  // v1.2: برچسب‌ها با closest پیدا می‌شوند (ورودی‌ها حالا داخلِ .cal-input-row هستند)
+  const labelOf = (id) => $(id).closest(".field")?.querySelector("label");
+  labelOf("convY").textContent = L("year");
+  labelOf("convM").textContent = L("month");
+  labelOf("convD").textContent = L("day");
   $("btnConvert").textContent = L("convertBtn");
   document.querySelector("#tab-convert .card:nth-child(2) h2").textContent = L("distanceTitle");
-  $("diffA").previousElementSibling.textContent = L("dateA");
-  $("diffB").previousElementSibling.textContent = L("dateB");
+  labelOf("diffA").textContent = L("dateA");
+  labelOf("diffB").textContent = L("dateB");
   $("diffA").placeholder = L("dateExample");
   $("diffB").placeholder = L("dateExample");
   $("btnDiff").textContent = L("convertBtn");
@@ -299,7 +306,7 @@ function applyLang() {
     b.textContent = L(b.dataset.f === "all" ? "feeSvcAll" : b.dataset.f === "fixed" ? "feeSvcFixed" : "feeSvcDep");
   });
   const fv = document.getElementById("footerVersion");
-  if (fv) fv.textContent = "v0.9.1";
+  if (fv) fv.textContent = "v1.2.0";
   updateLiteratureLang(state.lang, D);
   // تنظیمات
   const dlg = $("settingsDlg");
@@ -939,6 +946,20 @@ function switchTab(name) {
   document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${name}`));
 }
 
+/** v1.2: رفتنِ مستقیم به یک ابزار (از صفحهٔ امکانات) — تب + زیرگروه + اسکرول به بالا */
+function goToTool(tab, sub) {
+  if (tab === "settings") {
+    $("btnSettings").click();
+    return;
+  }
+  switchTab(tab);
+  if (sub) {
+    const btn = document.querySelector(`#tab-${tab} [data-sub="${sub}"]`);
+    if (btn) btn.click(); // هندلرِ موجود، زیرگروه را فعال می‌کند
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function bindEvents() {
   // زبانه‌ها
   $("tabs").addEventListener("click", (e) => {
@@ -1170,6 +1191,36 @@ function bindEvents() {
     });
   };
   ["convY", "convM", "convD", "diffA", "diffB"].forEach((id) => liveDigits($(id)));
+
+  // v1.2: دکمهٔ 📅 — انتخابِ تاریخ شمسی از رویِ تقویمِ باز‌شو
+  const parseJalaliInput = (str) => {
+    const p = enDigits(String(str)).trim().split(/[\/\-.]/).map((x) => parseInt(x, 10));
+    if (p.length !== 3 || p.some((x) => !Number.isFinite(x))) return null;
+    const [y, m, d] = p;
+    if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1) return null;
+    return { y, m, d };
+  };
+  const pickFor = (btnId, inputId, after) => {
+    const b = $(btnId);
+    if (!b) return;
+    b.addEventListener("click", () => {
+      const input = $(inputId);
+      openDatePicker({
+        value: parseJalaliInput(input.value),
+        title: input.closest(".field")?.querySelector("label")?.textContent || "",
+        onPick: (cell) => {
+          input.value = D(`${cell.jalali.y}/${String(cell.jalali.m).padStart(2, "0")}/${String(cell.jalali.d).padStart(2, "0")}`);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          if (after) after();
+        },
+      });
+    });
+  };
+  pickFor("ageBirthCal", "ageBirth", () => $("btnAge").click());
+  pickFor("ageToCal", "ageTo", () => $("btnAge").click());
+  pickFor("diffACal", "diffA", () => $("btnDiff").click());
+  pickFor("diffBCal", "diffB", () => $("btnDiff").click());
+  pickFor("noteDateCal", "noteDateInput");
 
   // پیش‌پرکردنِ تبدیل با تاریخِ امروزِ تقویمِ فعال
   const prefillConvert = () => {

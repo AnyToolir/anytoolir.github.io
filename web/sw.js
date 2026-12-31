@@ -1,7 +1,7 @@
 // ═══ AnyTool — سرویس‌ورکر (کارکرد آفلاین PWA) ═══
 // نسخهٔ کش را با هر تغییر در دارایی‌ها بالا ببرید.
 
-const CACHE = "anytool-v19";
+const CACHE = "anytool-v20";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,8 @@ const ASSETS = [
   "./js/extras-convert.js",
   "./js/extras-finance.js",
   "./js/extras-tools.js",
+  "./js/date-picker.js",
+  "./js/features.js",
   "./js/games/index.js",
   "./js/games/ui.js",
   "./js/games/ludo.js",

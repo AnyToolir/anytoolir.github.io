@@ -106,6 +106,7 @@
       <button data-tab="weather" class="tab">آب‌و‌هوا</button>
       <button data-tab="notes" class="tab">یادداشت</button>
       <button data-tab="tools" class="tab">ابزارها</button>
+      <button data-tab="features" class="tab">امکانات</button>
     </nav>
 
     <main class="main">
@@ -206,8 +207,18 @@
         <div class="card">
           <h2>فاصلهٔ دو تاریخ</h2>
           <div class="diff-form">
-            <div class="field"><label>از (شمسی)</label><input id="diffA" type="text" placeholder="۱۴۰۵/۰۹/۳۰" /></div>
-            <div class="field"><label>تا (شمسی)</label><input id="diffB" type="text" placeholder="۱۴۰۶/۰۱/۰۱" /></div>
+            <div class="field"><label>از (شمسی)</label>
+              <div class="cal-input-row">
+                <input id="diffA" type="text" placeholder="۱۴۰۵/۰۹/۳۰" />
+                <button id="diffACal" class="cal-btn" type="button" title="انتخاب از تقویم" aria-label="انتخاب از تقویم"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></button>
+              </div>
+            </div>
+            <div class="field"><label>تا (شمسی)</label>
+              <div class="cal-input-row">
+                <input id="diffB" type="text" placeholder="۱۴۰۶/۰۱/۰۱" />
+                <button id="diffBCal" class="cal-btn" type="button" title="انتخاب از تقویم" aria-label="انتخاب از تقویم"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></button>
+              </div>
+            </div>
             <button id="btnDiff" class="primary-btn">محاسبه</button>
           </div>
           <div id="diffResult" class="conv-result"></div>
@@ -220,8 +231,18 @@
             <h2 id="ageTitle">🎂 محاسبهٔ سن</h2>
             <p class="fee-sub" id="ageSub">تاریخ تولد را به شمسی وارد کنید؛ سنِ دقیق، روزِ تولد و تولدِ بعدی حساب می‌شود.</p>
             <div class="diff-form">
-              <div class="field"><label id="ageBirthLbl">تاریخ تولد (شمسی)</label><input id="ageBirth" type="text" placeholder="۱۳۷۰/۰۶/۱۵" inputmode="numeric" autocomplete="off" /></div>
-              <div class="field"><label id="ageToLbl">تا تاریخ (خالی = امروز)</label><input id="ageTo" type="text" placeholder="۱۴۰۵/۱۰/۱۰" inputmode="numeric" autocomplete="off" /></div>
+              <div class="field"><label id="ageBirthLbl">تاریخ تولد (شمسی)</label>
+                <div class="cal-input-row">
+                  <input id="ageBirth" type="text" placeholder="۱۳۷۰/۰۶/۱۵" inputmode="numeric" autocomplete="off" />
+                  <button id="ageBirthCal" class="cal-btn" type="button" title="انتخاب از تقویم" aria-label="انتخاب از تقویم"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></button>
+                </div>
+              </div>
+              <div class="field"><label id="ageToLbl">تا تاریخ (خالی = امروز)</label>
+                <div class="cal-input-row">
+                  <input id="ageTo" type="text" placeholder="۱۴۰۵/۱۰/۱۰" inputmode="numeric" autocomplete="off" />
+                  <button id="ageToCal" class="cal-btn" type="button" title="انتخاب از تقویم" aria-label="انتخاب از تقویم"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></button>
+                </div>
+              </div>
               <button id="btnAge" class="primary-btn">محاسبه</button>
             </div>
             <div id="ageResult"></div>
@@ -695,6 +716,16 @@
         </div>
       </section>
 
+      <!-- ─── امکانات: راهنمای تصویریِ همهٔ ابزارها ─── -->
+      <section id="tab-features" class="panel">
+        <section class="features-hero card-panel" aria-labelledby="featHeroTitle">
+          <h2 id="featHeroTitle">✨ هر چه در AnyTool هست، یک‌جا</h2>
+          <p id="featHeroSub">راهنمای تصویریِ تمامِ ابزارها — روی هر کارت یا برچسب کلیک کنید تا مستقیم به همان ابزار بروید.</p>
+          <div class="feat-hero-meta" id="featHeroMeta"></div>
+        </section>
+        <div id="featGrid" class="feat-grid"></div>
+      </section>
+
       <!-- ─── شخصی‌سازی ─── -->
     </main>
 
@@ -777,6 +808,31 @@
     </div>
   </dialog>
 
+  <!-- ─── انتخابگر تاریخ شمسی (تقویمِ باز‌شو برای ورودی‌های تاریخ) ─── -->
+  <dialog id="datePickerDlg" class="dp-dlg">
+    <div class="dp-head">
+      <button id="dpPrev" class="icon-btn" type="button" title="ماه قبل" aria-label="ماه قبل">
+        <svg viewBox="0 0 24 24" class="ico chev rtl-flip"><path d="M9 18l6-6-6-6" /></svg>
+      </button>
+      <div class="dp-title-row">
+        <h3 id="dpTitle">انتخاب تاریخ</h3>
+        <div class="dp-selects">
+          <select id="dpMonth" class="jump-sel" aria-label="ماه"></select>
+          <select id="dpYear" class="jump-sel" aria-label="سال"></select>
+        </div>
+      </div>
+      <button id="dpNext" class="icon-btn" type="button" title="ماه بعد" aria-label="ماه بعد">
+        <svg viewBox="0 0 24 24" class="ico chev rtl-flip"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+    </div>
+    <button id="dpToday" class="ghost-btn dp-today-btn" type="button">امروز</button>
+    <div id="dpGrid" class="dp-grid" role="grid"></div>
+    <div class="dp-foot">
+      <span class="dp-hint">عددِ کوچکِ زیرِ هر روز = همان روز به میلادی</span>
+      <button id="dpClose" class="ghost-btn" type="button">بستن</button>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" hidden></div>
   <div id="wasmError" class="wasm-error" hidden></div>
 
@@ -834,6 +890,7 @@
     <div class="note-date-row">
       <input id="noteDateInput" type="text" inputmode="numeric" maxlength="12" placeholder="تاریخِ مرتبط (شمسی)، مثلاً ۱۴۰۵/۱۰/۱" />
       <button id="noteDateToday" class="ghost-btn" type="button">امروز</button>
+      <button id="noteDateCal" class="cal-btn" type="button" title="انتخاب از تقویم" aria-label="انتخاب از تقویم"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></button>
       <span id="noteDateInfo" class="note-date-info"></span>
       <button id="noteDateClear" class="ghost-btn" type="button" title="حذف تاریخ">×</button>
     </div>
